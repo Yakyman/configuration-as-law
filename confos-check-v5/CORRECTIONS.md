@@ -167,3 +167,26 @@ Self-tests after the bump: `./selftest/run.sh` passes (case catalogue 86 cases /
 disk and checks fixtures); `CONFOS_RELEASE_TREE=<0.80 tree> CONFOS_TREE_T1=<0.80.1 tree>
 CONFOS_TREE_T2=<0.80.2 tree> CONFOS_SOURCES=<source archive of 0.80> python3 -I selftest/test_native.py`
 passes 29, no test skipped. No operating-system result is reported by this binding.
+
+## Binding to release 0.81 (run 5); 2026-11-28 UTC
+
+Why: the builder named release 0.81 for run 5 (`../log/release.txt`: `RELEASE FOR RUN 5: 0.81`).
+0.81 has the base of 0.80; it changes the packages base-files, confpkg and confos (0.81), and one
+rule of the declaration: a recipe brought beside the declaration is named with the SHA-256 of its
+bytes, `package NAME VERSION RECIPE SHA256` (INTERFACE 4 and 8, `FORMAT.md`); a line
+`package NAME VERSION RECIPE` without the sum, and a recipe whose bytes have another sum, are
+refused by `confos check`, `confos apply` and `confos-assemble` before anything is built. The
+source archive and the build procedure are those of 0.80. The cases (`casedefs.py`, `plans.json`,
+`CASES.md`, `PORT.md`, `port.json`) and the semantic declarations are unchanged.
+
+| file | change | found by |
+|---|---|---|
+| `bindings/release-0.81.json`, `bindings/commands-0.81.json` (replace the 0.80 files) | regenerated from the 0.81 interface (`../build/INTERFACE.md` sha 8e7c0e29…, `../build/EXECUTORS.md` sha 4bb74256…) and the 0.81 tree's `declarations/base.conf` (sha 8072a591…); update states 0.81.1/0.81.2 bound from the builder's tags (tree checksums b35fd311… and 5db99566…, the values `STAGE-B.md` records). Against the 0.80 files: release strings, the lines of base-files, confpkg and confos, tree checksums and file counts, the checksum of `files/confos/confos`, and every line that brings a recipe of the cases (case-probe, case-small 1 and 2, case-extra-a, case-extra-b, case-extra-service, case-sleeper) now ends with the SHA-256 of the recipe file; the sums equal those of `declarations/payloads.lock.json` | release 0.81 named |
+| `tools/make_bindings.py` | a package line of a case is written with the SHA-256 of its recipe in `payloads/` | release 0.81 named (INTERFACE 8) |
+| `adapter_native.py` | release name 0.81 (every `0.80` string of the instrument becomes `0.81`, as for 0.80); a `package` line has 3 to 5 fields, as in the release's `confos` (`ARITY`); the derivation reads a line with a recipe as the release does: without the sum, or with a sum other than that of the recipe it is given, the line yields no package but a derivation error naming it (so a case cannot expect a package that the system refuses to build) | release 0.81 named |
+| `selftest/test_native.py` | release name 0.81; the recipe lines it expects carry the sum; four new tests: a line with the right sum derives the package, a line without a sum and a line with another sum derive none, a line of six fields is a wrong line | release 0.81 named |
+
+Self-tests after the bump: `./selftest/run.sh` passes (case catalogue 86 cases / 34 labels;
+disk and checks fixtures); `CONFOS_RELEASE_TREE=<0.81 tree> CONFOS_TREE_T1=<0.81.1 tree>
+CONFOS_TREE_T2=<0.81.2 tree> CONFOS_SOURCES=<source archive of 0.81> python3 -I selftest/test_native.py`
+passes 33, no test skipped. No operating-system result is reported by this binding.

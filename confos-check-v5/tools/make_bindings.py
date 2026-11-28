@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Generate bindings/release-0.80.json: semantic binding slots -> native 0.80 lines.
+"""Generate bindings/release-0.81.json: semantic binding slots -> native 0.81 lines.
 
 Usage: python3 -I tools/make_bindings.py [--interface FILE --base-conf FILE]
 The two optional files are the release's INTERFACE.md and declarations/base.conf;
@@ -12,7 +12,7 @@ import argparse, hashlib, json, shlex
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-OUT = HERE / 'bindings' / 'release-0.80.json'
+OUT = HERE / 'bindings' / 'release-0.81.json'
 
 
 def sha(path):
@@ -20,7 +20,8 @@ def sha(path):
 
 
 def package(name, version, recipe, sources):
-    return {'native': ['package %s %s %s' % (name, version, recipe)],
+    # INTERFACE 4 and 8 (since 0.81): a recipe beside the declaration is named with its SHA-256.
+    return {'native': ['package %s %s %s %s' % (name, version, recipe, sha(HERE / 'payloads' / recipe))],
             'inputs': {recipe: 'payloads/' + recipe, **{s: 'payloads/' + s for s in sources}}}
 
 
@@ -127,7 +128,7 @@ def main():
     ap.add_argument('--interface')
     ap.add_argument('--base-conf')
     ap.add_argument('--update', nargs=3, action='append', metavar=('STATE', 'RELEASE', 'TREE'),
-                    help='an update state: T1 0.80.1 DIR (DIR = git archive of the tag)')
+                    help='an update state: T1 0.81.1 DIR (DIR = git archive of the tag)')
     a = ap.parse_args()
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     if a.base_conf:
@@ -165,7 +166,8 @@ def main():
         'probe': package('case-probe', '1', 'case-probe-1.recipe', ['case-probe.c']),
         'case-extra-a': package('case-extra-a', '1', 'case-extra-a-1.recipe', ['case-small.c']),
         'case-extra-b': package('case-extra-b', '1', 'case-extra-b-1.recipe', ['case-small.c']),
-        'case-extra-service': {'native': ['package case-extra-service 1 case-extra-service-1.recipe',
+        'case-extra-service': {'native': ['package case-extra-service 1 case-extra-service-1.recipe %s'
+                % sha(HERE / 'payloads' / 'case-extra-service-1.recipe'),
             'service case-extra enabled /usr/bin/case-extra-service listen 7073'],
             'inputs': {'case-extra-service-1.recipe': 'payloads/case-extra-service-1.recipe', 'case-probe.c': 'payloads/case-probe.c'}},
         'case-sleeper': package('case-sleeper', '1', 'case-sleeper-1.recipe', ['case-probe.c']),
@@ -188,14 +190,14 @@ def main():
         'D-shared-native-lines': unsupported('INTERFACE 5 and 8: a package line installs exactly that package; '
             'there is no run-time dependency between package lines, so no package is shared by two owners'),
         'optional-no-exec': unsupported('INTERFACE 5: there is no prohibition line; the default already refuses (EXECUTORS.md)'),
-        'case-child': unsupported('INTERFACE 5 and EXECUTORS.md: no container runtime in 0.80'),
+        'case-child': unsupported('INTERFACE 5 and EXECUTORS.md: no container runtime in 0.81'),
         'slow-package': unsupported('INTERFACE 5 and 8: confos apply builds a package from a recipe and sources that lie '
             'beside the declaration; an installation by a line transfers nothing over the network, so it cannot be '
             'interrupted by losing the network'),
     }
     lines.update(update_slots(a, old, base))
     layout, derivation = release_layout(a, old)
-    data = {'schema': 1, 'release': '0.80', 'sources': sources, 'layout': layout, 'derivation': derivation,
+    data = {'schema': 1, 'release': '0.81', 'sources': sources, 'layout': layout, 'derivation': derivation,
             'account': {'name': 'user', 'uid': 1000, 'gid': 1000, 'home': '/home/user', 'shell': '/bin/bash'},
             'control_folder': '/home/user/control',
             'candidate': '/data/confos/declaration.conf',

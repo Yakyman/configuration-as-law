@@ -41,7 +41,7 @@
   "source_sha256": {
    "files/confos-boot/initramfs-init.c": "d83556661be085e0461218f80289ddcab48215c7747351dfb322262b2740d69a",
    "files/confos-boot/rc.boot": "78751d177ba303c76ccf17ff87e8a5b4687848c1c194e2ae86def6e4617923bd",
-   "files/confos/confos": "8c2874dbd6ccb76b741d6eb287a5152ac5f3f8b5c66e83642d45c3ef68611fda"
+   "files/confos/confos": "395234c69e3862b41443c044d4a5235d447b03397a1fb7dc31e22a805ea73e44"
   },
   "startup_files": [
    ".bashrc",
@@ -434,12 +434,12 @@
   },
   "T1": {
    "native": [
-    "base 0.80.1 rel-0.80.1 aab7ddab1e61c4c04d3cbf8d37876d6b41bd8a49b4f9e0c1038568714a623afb",
-    "package base-files 0.80.1",
-    "package confos 0.80.1",
+    "base 0.81.1 rel-0.81.1 b35fd31114c42732ebab1480fae816acebaa44f8226f2febf74f9ca24adc59ce",
+    "package base-files 0.81.1",
+    "package confos 0.81.1",
     "package tzdata 2026f"
    ],
-   "note": "INTERFACE 9: the tree of 0.80.1 (git archive of the tag) and the sources it adds are brought beside the declaration; the base line and the package lines that differ from base 0.80 are replaced",
+   "note": "INTERFACE 9: the tree of 0.81.1 (git archive of the tag) and the sources it adds are brought beside the declaration; the base line and the package lines that differ from base 0.81 are replaced",
    "replaces": {
     "base": true,
     "packages": [
@@ -452,23 +452,23 @@
     "tzdata2026f.tar.gz": "01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d"
    },
    "tree_input": {
-    "files": 146,
-    "folder": "rel-0.80.1",
-    "release": "0.80.1",
+    "files": 154,
+    "folder": "rel-0.81.1",
+    "release": "0.81.1",
     "state": "T1",
-    "treesum": "aab7ddab1e61c4c04d3cbf8d37876d6b41bd8a49b4f9e0c1038568714a623afb",
-    "whole_tree_sha256": "806fbb9daa475633765890c6f56dee8d769b8d982c0421912bb95a86cac8e930"
+    "treesum": "b35fd31114c42732ebab1480fae816acebaa44f8226f2febf74f9ca24adc59ce",
+    "whole_tree_sha256": "897f3185ec1f97c522774de4bf9094a649d14ec997f1713c9e7690282133a519"
    }
   },
   "T2": {
    "native": [
-    "base 0.80.2 rel-0.80.2 b66caed0e27903163c29c269b86ca7a113ae916109732319e4115aa4bcdbe07c",
-    "package base-files 0.80.2",
-    "package confos 0.80.2",
+    "base 0.81.2 rel-0.81.2 5db99566dda3feb72f409ed5b56a116dcbf53a741e870693b5d933e25d758e1b",
+    "package base-files 0.81.2",
+    "package confos 0.81.2",
     "package iana-etc 20261119",
     "package tzdata 2026f"
    ],
-   "note": "INTERFACE 9: the tree of 0.80.2 (git archive of the tag) and the sources it adds are brought beside the declaration; the base line and the package lines that differ from base 0.80 are replaced",
+   "note": "INTERFACE 9: the tree of 0.81.2 (git archive of the tag) and the sources it adds are brought beside the declaration; the base line and the package lines that differ from base 0.81 are replaced",
    "replaces": {
     "base": true,
     "packages": [
@@ -483,19 +483,19 @@
     "tzdata2026f.tar.gz": "01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d"
    },
    "tree_input": {
-    "files": 146,
-    "folder": "rel-0.80.2",
-    "release": "0.80.2",
+    "files": 154,
+    "folder": "rel-0.81.2",
+    "release": "0.81.2",
     "state": "T2",
-    "treesum": "b66caed0e27903163c29c269b86ca7a113ae916109732319e4115aa4bcdbe07c",
-    "whole_tree_sha256": "a77ea7773f7ee4aedb4ae4752ea1e12ff2c2fab687fb0e21b62f9913b9ff1e8c"
+    "treesum": "5db99566dda3feb72f409ed5b56a116dcbf53a741e870693b5d933e25d758e1b",
+    "whole_tree_sha256": "d0d3c5b60c544855ba6eade9a783acfa56b89097c395040db1168c86607bd3c8"
    }
   },
   "base-source-lock": {
    "native": [
-    "base 0.80",
+    "base 0.81",
     "package linux-headers 7.1.8",
-    "package base-files 0.80",
+    "package base-files 0.81",
     "package iana-etc 20260805",
     "package glibc 2.44",
     "package tzdata 2026c",
@@ -532,7 +532,7 @@
     "package libffi 3.8.0",
     "package mpdecimal 4.0.1",
     "package python 3.14.7",
-    "package confpkg 0.80",
+    "package confpkg 0.81",
     "package coreutils 9.11",
     "package diffutils 3.12",
     "package gawk 5.4.1",
@@ -555,7 +555,7 @@
     "package mtools 4.0.50",
     "package grub 2.14",
     "package linux 7.1.8",
-    "package confos 0.80",
+    "package confos 0.81",
     "package confos-boot 0.80",
     "network auto 10.0.2.15/24 10.0.2.2"
    ],
@@ -568,7 +568,7 @@
    "replaces_line": "account user 1000 1000 users /bin/bash /home/user"
   },
   "case-child": {
-   "unsupported": "INTERFACE 5 and EXECUTORS.md: no container runtime in 0.80"
+   "unsupported": "INTERFACE 5 and EXECUTORS.md: no container runtime in 0.81"
   },
   "case-extra-a": {
    "inputs": {
@@ -576,7 +576,7 @@
     "case-small.c": "payloads/case-small.c"
    },
    "native": [
-    "package case-extra-a 1 case-extra-a-1.recipe"
+    "package case-extra-a 1 case-extra-a-1.recipe 14ba2b2c29491e6f8b51e747b26092bb884a56f89714b0ec2239997c62c0c3d8"
    ]
   },
   "case-extra-b": {
@@ -585,7 +585,7 @@
     "case-small.c": "payloads/case-small.c"
    },
    "native": [
-    "package case-extra-b 1 case-extra-b-1.recipe"
+    "package case-extra-b 1 case-extra-b-1.recipe 3137ff70874f0dc1f2fb71feb383758e8225cc1056f92e89421b5d27edce1e4d"
    ]
   },
   "case-extra-service": {
@@ -594,7 +594,7 @@
     "case-probe.c": "payloads/case-probe.c"
    },
    "native": [
-    "package case-extra-service 1 case-extra-service-1.recipe",
+    "package case-extra-service 1 case-extra-service-1.recipe 223613bfc11883655f0b96d251d21f914b421530677333d609cdde1709bf815a",
     "service case-extra enabled /usr/bin/case-extra-service listen 7073"
    ]
   },
@@ -620,7 +620,7 @@
     "case-probe.c": "payloads/case-probe.c"
    },
    "native": [
-    "package case-probe 1 case-probe-1.recipe"
+    "package case-probe 1 case-probe-1.recipe ba31a78d18933e62416325005d0e576dadbc12bce63911f3ba9f2e11880f09d7"
    ]
   },
   "case-sleeper": {
@@ -629,7 +629,7 @@
     "case-sleeper-1.recipe": "payloads/case-sleeper-1.recipe"
    },
    "native": [
-    "package case-sleeper 1 case-sleeper-1.recipe"
+    "package case-sleeper 1 case-sleeper-1.recipe 2947f0b726c6439dad4596add80395ecba300849d6fce2a3b780cbb354c10287"
    ]
   },
   "case-small-v1-package": {
@@ -638,7 +638,7 @@
     "case-small.c": "payloads/case-small.c"
    },
    "native": [
-    "package case-small 1 case-small-1.recipe"
+    "package case-small 1 case-small-1.recipe 89caad2f56132d5fed64577d22265efd5f68e662bc9c516b74703cf84a74c502"
    ]
   },
   "optional-no-exec": {
@@ -650,7 +650,7 @@
     "case-probe.c": "payloads/case-probe.c"
    },
    "native": [
-    "package case-probe 1 case-probe-1.recipe"
+    "package case-probe 1 case-probe-1.recipe ba31a78d18933e62416325005d0e576dadbc12bce63911f3ba9f2e11880f09d7"
    ]
   },
   "slow-package": {
@@ -662,7 +662,7 @@
     "case-small.c": "payloads/case-small.c"
    },
    "native": [
-    "package case-small 1 case-small-1.recipe"
+    "package case-small 1 case-small-1.recipe 89caad2f56132d5fed64577d22265efd5f68e662bc9c516b74703cf84a74c502"
    ]
   },
   "small-v2": {
@@ -671,23 +671,23 @@
     "case-small.c": "payloads/case-small.c"
    },
    "native": [
-    "package case-small 2 case-small-2.recipe"
+    "package case-small 2 case-small-2.recipe ff0be27c71f3792f76dedfdf5e404bc5fe59b96a18cea86a07ef2c1bcb4f21e7"
    ]
   },
   "system-update-state-T0": {
    "native": [
-    "base 0.80"
+    "base 0.81"
    ],
    "note": "INTERFACE 9: T0 is the release itself"
   },
   "system-update-state-T1": {
    "native": [
-    "base 0.80.1 rel-0.80.1 aab7ddab1e61c4c04d3cbf8d37876d6b41bd8a49b4f9e0c1038568714a623afb",
-    "package base-files 0.80.1",
-    "package confos 0.80.1",
+    "base 0.81.1 rel-0.81.1 b35fd31114c42732ebab1480fae816acebaa44f8226f2febf74f9ca24adc59ce",
+    "package base-files 0.81.1",
+    "package confos 0.81.1",
     "package tzdata 2026f"
    ],
-   "note": "INTERFACE 9: the tree of 0.80.1 (git archive of the tag) and the sources it adds are brought beside the declaration; the base line and the package lines that differ from base 0.80 are replaced",
+   "note": "INTERFACE 9: the tree of 0.81.1 (git archive of the tag) and the sources it adds are brought beside the declaration; the base line and the package lines that differ from base 0.81 are replaced",
    "replaces": {
     "base": true,
     "packages": [
@@ -700,23 +700,23 @@
     "tzdata2026f.tar.gz": "01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d"
    },
    "tree_input": {
-    "files": 146,
-    "folder": "rel-0.80.1",
-    "release": "0.80.1",
+    "files": 154,
+    "folder": "rel-0.81.1",
+    "release": "0.81.1",
     "state": "T1",
-    "treesum": "aab7ddab1e61c4c04d3cbf8d37876d6b41bd8a49b4f9e0c1038568714a623afb",
-    "whole_tree_sha256": "806fbb9daa475633765890c6f56dee8d769b8d982c0421912bb95a86cac8e930"
+    "treesum": "b35fd31114c42732ebab1480fae816acebaa44f8226f2febf74f9ca24adc59ce",
+    "whole_tree_sha256": "897f3185ec1f97c522774de4bf9094a649d14ec997f1713c9e7690282133a519"
    }
   },
   "system-update-state-T2": {
    "native": [
-    "base 0.80.2 rel-0.80.2 b66caed0e27903163c29c269b86ca7a113ae916109732319e4115aa4bcdbe07c",
-    "package base-files 0.80.2",
-    "package confos 0.80.2",
+    "base 0.81.2 rel-0.81.2 5db99566dda3feb72f409ed5b56a116dcbf53a741e870693b5d933e25d758e1b",
+    "package base-files 0.81.2",
+    "package confos 0.81.2",
     "package iana-etc 20261119",
     "package tzdata 2026f"
    ],
-   "note": "INTERFACE 9: the tree of 0.80.2 (git archive of the tag) and the sources it adds are brought beside the declaration; the base line and the package lines that differ from base 0.80 are replaced",
+   "note": "INTERFACE 9: the tree of 0.81.2 (git archive of the tag) and the sources it adds are brought beside the declaration; the base line and the package lines that differ from base 0.81 are replaced",
    "replaces": {
     "base": true,
     "packages": [
@@ -731,12 +731,12 @@
     "tzdata2026f.tar.gz": "01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d"
    },
    "tree_input": {
-    "files": 146,
-    "folder": "rel-0.80.2",
-    "release": "0.80.2",
+    "files": 154,
+    "folder": "rel-0.81.2",
+    "release": "0.81.2",
     "state": "T2",
-    "treesum": "b66caed0e27903163c29c269b86ca7a113ae916109732319e4115aa4bcdbe07c",
-    "whole_tree_sha256": "a77ea7773f7ee4aedb4ae4752ea1e12ff2c2fab687fb0e21b62f9913b9ff1e8c"
+    "treesum": "5db99566dda3feb72f409ed5b56a116dcbf53a741e870693b5d933e25d758e1b",
+    "whole_tree_sha256": "d0d3c5b60c544855ba6eade9a783acfa56b89097c395040db1168c86607bd3c8"
    }
   },
   "test-access-rule": {
@@ -809,10 +809,10 @@
   "@KEY@",
   "@SERVER@"
  ],
- "release": "0.80",
+ "release": "0.81",
  "schema": 1,
  "sources": {
-  "INTERFACE.md": "6c5cc2b49caa4008f6044d863cc4c3c03e22993222b5805d5860ea5d17cd9c3f",
-  "declarations/base.conf": "e092fd598ec78eef6ae5525dc641e3efa6a59495a6b165e7a5a8cfc615762884"
+  "INTERFACE.md": "8e7c0e2902ac51b8e121fee9699e8f9e054f782dc28642c3cfe8e3dca8f1a417",
+  "declarations/base.conf": "8072a5916a2184bcaee0311c07350ada9a7cd070b789633632d29b96e9e5dda4"
  }
 }
