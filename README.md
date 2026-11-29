@@ -216,6 +216,21 @@ The sixth paper (Section 7) plans a reference implementation of version 5 of the
 
 This state of the folder was committed on 26 November 2026, before the system existed: no release of it had been built and no case had been performed. The cases are written in terms that do not depend on how the system is built and reached. The commands that bind them to a release, and the pinned sources of the test packages, are to be committed as an addition before the first complete run; the history of the repository shows every change made to this state. Section 9 of `MANIFEST.md` gives its SHA-256. The programs in the folder are code under the MIT License (`LICENSE-CODE`), whatever their file extension.
 
+## The reference implementation of version 5: its complete runs
+
+The reference implementation of version 5 is ConfOS, <https://confos.org>. The folder `records-confos-v5/` holds the report of each complete run of the checks of `confos-check-v5/` on a release of ConfOS, written by the party that performed the runs. A complete run performs every case and every variant on one release, with the set of the checks frozen and committed in this repository before the run (Section 9 of `MANIFEST.md` gives the SHA-256 of each frozen set). Each report `RUN-n.md` gives its counts at the top, then the release and its commits, the set it used, the times, the comparison with the run before, and every execution and check row with its outcome; `RUN-n-STATEMENTS.md` counts the executions of run n by statement of version 5. An execution is `unobserved` when the release lacks what its case needs; the report names the reason for each. Times are UTC.
+
+| Run | Release | Set of the checks (commit of this repository) | Executions | Pass | Fail | Undecided | Unobserved |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.67 | `83f8f2a2` | 159 | 118 | 0 | 0 | 41 |
+| 2 | 0.68 | `e4aa3d60` | 159 | 118 | 0 | 0 | 41 |
+| 3 | 0.70 | `e8369c3e` | 159 | 118 | 0 | 0 | 41 |
+| 4 | 0.80 | `7a51c298` | 159 | 118 | 0 | 0 | 41 |
+| 5 | 0.81 | `4771ed8a` | 159 | 118 | 0 | 0 | 41 |
+| 6 | 0.83 | `f0d3e556` | 159 | 120 | 0 | 0 | 39 |
+
+Paths inside the reports such as `REQUESTS.md` or `../log/release.txt` name working files of the check that are not published. In the public copies, the name of one role was replaced by «the party that directed the work» (in `RUN-3.md`, `RUN-4.md` and `RUN-5.md`); no measurement, count, case id, outcome or decision was changed. Section 10 of `MANIFEST.md` gives the SHA-256 of each report.
+
 ## Outcome of the first cycle
 
 Outcomes are reported strictly under the failure conditions fixed in the first paper
@@ -254,6 +269,7 @@ definitions does not resolve).
 | `confos/`, `confos-check/` | The reference implementation and the inputs of its check, committed before each complete run; see «The reference implementation: inputs committed before its check» above. | fifth paper §9 |
 | `sixth-paper/`, `records-confos/` | The sixth paper and the records of the complete runs of the reference implementation; see «The reference implementation: results of its check, and version 5» above. | sixth paper |
 | `confos-check-v5/` | The checks for the reference implementation of version 5, committed before that system was built; see «The reference implementation of version 5: checks fixed before the system was built» above. | sixth paper §7 |
+| `records-confos-v5/` | The reports of the complete runs of these checks on releases of ConfOS; see «The reference implementation of version 5: its complete runs» above. | |
 | `MANIFEST.md` | Evidence key → files → claim of the paper, and the SHA-256 of every file. | |
 
 Each record keeps its original file name. Raw files keep their original paths relative to the record

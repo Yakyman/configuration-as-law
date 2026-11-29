@@ -6871,3 +6871,24 @@ dcaf9e504168b422e36cdfc29e25b73ef157e9218e65977e178ac2479976c194  records-confos
 | Frozen before complete run 4 on release 0.80; changes since the row above are listed in `confos-check-v5/CORRECTIONS.md` | `cc6ea9056d2e5c91f18fef167006da9701e32a1ba1a8b131bb54bf2631a776af` | 28 November 2026, 09:44 |
 | Frozen before complete run 5 on release 0.81; changes since the row above are listed in `confos-check-v5/CORRECTIONS.md` | `633d8ffbcb897841afadf7cee552702dcfa7a7d2e6ae398b4472d34b7731b675` | 28 November 2026, 19:39 |
 | Frozen before complete run 6 on release 0.83; changes since the row above are listed in `confos-check-v5/CORRECTIONS.md` | `945b9be243b8647d1f22063fc979308fb770936d30f57aaef9563d5e9ef7b7b8` | 29 November 2026, 19:03 |
+
+## 10. The complete runs of the reference implementation of version 5
+
+`records-confos-v5/` holds the report of each complete run of the checks of `confos-check-v5/` on a release of ConfOS, written by the party that performed the runs (`README.md`, «The reference implementation of version 5: its complete runs»). Run n used the set frozen before it, the row «Frozen before complete run n» of section 9. Times in the reports are UTC.
+
+### SHA-256 of the reports
+
+```text
+ad1956f7b66ba7002e25b6302e793bc8fadb2f3b2cd27fa914dbd96ca3fa6ec6  records-confos-v5/RUN-1.md
+b54a59f2dde0d04669a06196b754de9adb6dfc5fe52e7ae513ec85941358e2e0  records-confos-v5/RUN-1-STATEMENTS.md
+a09114b056905f80edad6d5013e38c4a09e965d71f2a4160cda8b49873306a7d  records-confos-v5/RUN-2.md
+0b7adcb8cd906d10adcd9c0fe0c8682600aba41cea03b6fe0ad01c8e2e2d7922  records-confos-v5/RUN-2-STATEMENTS.md
+70fbacccd7298d1449a1f59b6ee9a5b2e8a5e0b10152d98b75789336c9611b39  records-confos-v5/RUN-3.md
+1526056e464bbdd7b9ed34a63c43467ed8d199074993316127b8aa4eb8e20d8a  records-confos-v5/RUN-3-STATEMENTS.md
+da2aa4e38abd9df2da2c3bb0ab7c44af37f4fe3c06abb3351fa0e48a69fae0d3  records-confos-v5/RUN-4.md
+97fa9b7f210287ba7f2287b6be0740b5317e10e71a57c41489ef217013d42f5c  records-confos-v5/RUN-4-STATEMENTS.md
+f702b7e2429d5a5fcb96289f0ff33577438365cf8544472bc38e6b7e4423a115  records-confos-v5/RUN-5.md
+ad87d739d3612c918c1027954a56142e43e86ef42e24e6247d31e0850dcddc6e  records-confos-v5/RUN-5-STATEMENTS.md
+c463340db7f89c898fe9675a40eb56c3095661d2c2953e5f40df5acb333568ad  records-confos-v5/RUN-6.md
+1d323f5d80c6e7cc9b6a8841b01c9aad8912c5c8b186045899d85fef0b51f0e2  records-confos-v5/RUN-6-STATEMENTS.md
+```
