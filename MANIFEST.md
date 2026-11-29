@@ -6874,7 +6874,7 @@ dcaf9e504168b422e36cdfc29e25b73ef157e9218e65977e178ac2479976c194  records-confos
 
 ## 10. The complete runs of the reference implementation of version 5
 
-`records-confos-v5/` holds the report of each complete run of the checks of `confos-check-v5/` on a release of ConfOS, written by the party that performed the runs (`README.md`, «The reference implementation of version 5: its complete runs»). Run n used the set frozen before it, the row «Frozen before complete run n» of section 9. Times in the reports are UTC.
+`records-confos-v5/` holds the report of each complete run of the checks of `confos-check-v5/` on a release of ConfOS, written by the party that performed the runs (`README.md`, «The reference implementation of version 5: its complete runs»). Run n used the set frozen before it, the row «Frozen before complete run n» of section 9. `CHECK-084.md` is the check of release 0.84 with the set of run 6, not a complete run. Times in the reports are UTC.
 
 ### SHA-256 of the reports
 
@@ -6891,4 +6891,5 @@ f702b7e2429d5a5fcb96289f0ff33577438365cf8544472bc38e6b7e4423a115  records-confos
 ad87d739d3612c918c1027954a56142e43e86ef42e24e6247d31e0850dcddc6e  records-confos-v5/RUN-5-STATEMENTS.md
 c463340db7f89c898fe9675a40eb56c3095661d2c2953e5f40df5acb333568ad  records-confos-v5/RUN-6.md
 1d323f5d80c6e7cc9b6a8841b01c9aad8912c5c8b186045899d85fef0b51f0e2  records-confos-v5/RUN-6-STATEMENTS.md
+40aa46981caaafe046455938b8a57ee4253a2d569ca1701849df14997fea0535  records-confos-v5/CHECK-084.md
 ```

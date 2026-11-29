@@ -229,7 +229,9 @@ The reference implementation of version 5 is ConfOS, <https://confos.org>. The f
 | 5 | 0.81 | `4771ed8a` | 159 | 118 | 0 | 0 | 41 |
 | 6 | 0.83 | `f0d3e556` | 159 | 120 | 0 | 0 | 39 |
 
-Paths inside the reports such as `REQUESTS.md` or `../log/release.txt` name working files of the check that are not published. In the public copies, the name of one role was replaced by «the party that directed the work» (in `RUN-3.md`, `RUN-4.md` and `RUN-5.md`); no measurement, count, case id, outcome or decision was changed. Section 10 of `MANIFEST.md` gives the SHA-256 of each report.
+`CHECK-084.md` is the report of the check of release 0.84, a security update of programs of the base: every case and every variant performed on 0.84 with the set of complete run 6, bound to 0.84 outside the set (the report names each change). No set was frozen for it, so it is not a complete run. Its executions: 159, pass 120, fail 0, undecided 0, unobserved 39; against run 6, no check row differs.
+
+Paths inside the reports such as `REQUESTS.md`, `../log/release.txt` or `working/` name working files of the check that are not published. In the public copies, the name of one role was replaced by «the party that directed the work» (in `RUN-3.md`, `RUN-4.md`, `RUN-5.md` and `CHECK-084.md`); no measurement, count, case id, outcome or decision was changed. Section 10 of `MANIFEST.md` gives the SHA-256 of each report.
 
 ## Outcome of the first cycle
 
@@ -269,7 +271,7 @@ definitions does not resolve).
 | `confos/`, `confos-check/` | The reference implementation and the inputs of its check, committed before each complete run; see «The reference implementation: inputs committed before its check» above. | fifth paper §9 |
 | `sixth-paper/`, `records-confos/` | The sixth paper and the records of the complete runs of the reference implementation; see «The reference implementation: results of its check, and version 5» above. | sixth paper |
 | `confos-check-v5/` | The checks for the reference implementation of version 5, committed before that system was built; see «The reference implementation of version 5: checks fixed before the system was built» above. | sixth paper §7 |
-| `records-confos-v5/` | The reports of the complete runs of these checks on releases of ConfOS; see «The reference implementation of version 5: its complete runs» above. | |
+| `records-confos-v5/` | The reports of the complete runs of these checks on releases of ConfOS, and of the check of release 0.84; see «The reference implementation of version 5: its complete runs» above. | |
 | `MANIFEST.md` | Evidence key → files → claim of the paper, and the SHA-256 of every file. | |
 
 Each record keeps its original file name. Raw files keep their original paths relative to the record
