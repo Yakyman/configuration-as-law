@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MIT
-"""Native binding of the adapter: ConfOS 0.81, as documented by the builder's INTERFACE.md.
+"""Native binding of the adapter: ConfOS 0.83, as documented by the builder's INTERFACE.md.
 
 adapter.py, adapter_native.py and adapter_disk.py are the one adapter: the only code
 that knows how the system is built, booted, reached and read. engine.py/core.py stay
 portable. Nothing here decides a verdict; it returns raw observations with the exact
-commands and outputs. A facility that 0.81 does not have raises Unavailable with the
+commands and outputs. A facility that 0.83 does not have raises Unavailable with the
 documented reason (an unobserved row), never a refusal. BINDING.md lists every choice.
 """
 import base64, fcntl, hashlib, json, os, re, shlex, shutil, socket, subprocess, time, uuid
@@ -13,11 +13,12 @@ from pathlib import Path
 from adapter import Unavailable
 
 HERE = Path(__file__).resolve().parent
-RELEASE = '0.81'
+RELEASE = '0.83'
 # Same arity table as the release's confos program (files/confos/confos, ARITY).
 ARITY = {'base': (2, 4), 'include': (2, 2), 'package': (3, 5), 'account': (7, 7), 'group': (3, 3),
          'authorized-key': (4, 4), 'password': (3, 3), 'file': (5, 6), 'compile': (5, 99),
-         'setting': (3, 3), 'network': (3, 4), 'service': (4, 99), 'rule': (3, 3), 'open': (2, 2)}
+         'setting': (3, 3), 'network': (3, 4), 'service': (4, 99), 'rule': (3, 3), 'open': (2, 2),
+         'wifi': (4, 4)}
 SECTOR = 512
 SYSTEM_FIRST = 264192          # INTERFACE 7: partition 2 (CONFOS-SYSTEM)
 DATA_FIRST = 12847104          # INTERFACE 7: partition 3 (CONFOS-DATA)
@@ -127,8 +128,8 @@ class Bindings:
 
     def __init__(self, private=None, root=HERE):
         self.root = Path(root)
-        self.release = json.loads((self.root / 'bindings/release-0.81.json').read_text())
-        self.cmd = json.loads((self.root / 'bindings/commands-0.81.json').read_text())
+        self.release = json.loads((self.root / 'bindings/release-0.83.json').read_text())
+        self.cmd = json.loads((self.root / 'bindings/commands-0.83.json').read_text())
         self.private = dict(private or {})
         self.local = {}                 # private machine paths (local.env native): update trees, sources
         self.exec_inputs = set()        # input files written executable (trees brought by an update)
@@ -145,7 +146,7 @@ class Bindings:
     def slot(self, name):
         s = self.release['lines'].get(name)
         if s is None:
-            raise Unavailable('binding slot not defined for 0.81: ' + name)
+            raise Unavailable('binding slot not defined for 0.83: ' + name)
         if 'unsupported' in s:
             raise Unavailable(s['unsupported'])
         return s
@@ -253,17 +254,17 @@ class Bindings:
             return ['file %s %s %d:%d %s %s' % (path, line['mode'], line['uid'], line['gid'], sha(data), rel)], {rel: data}
         if k == 'open-folder':
             if line.get('scope', 'execute') != 'execute':
-                raise Unavailable('0.81 open lines have one scope (execute)')
+                raise Unavailable('0.83 open lines have one scope (execute)')
             return ['open ' + self.expand(line['path'])[0]], {}
         if k == 'radio':
-            raise Unavailable('INTERFACE 5: no saved Wi-Fi networks or Bluetooth pairings in 0.81')
+            raise Unavailable('no Bluetooth device or pairing line in 0.83 (the wifi line is bound at the end of this file)')
         if k == 'external-accounts':
             raise Unavailable('INTERFACE 5: no account server (question 9)')
         if k == 'container':
-            raise Unavailable('no container runtime in 0.81 (EXECUTORS.md)')
+            raise Unavailable('no container runtime in 0.83 (EXECUTORS.md)')
         if k == 'prohibition':
-            raise Unavailable('INTERFACE 5: there is no prohibition line in 0.81')
-        raise Unavailable('no native 0.81 line for semantic kind ' + k)
+            raise Unavailable('INTERFACE 5: there is no prohibition line in 0.83')
+        raise Unavailable('no native 0.83 line for semantic kind ' + k)
 
     def render(self, declaration, order=None):
         lines, inputs = [], {}
@@ -297,7 +298,7 @@ def _tree_manifest(path):
 
 
 def release_sources(tree):
-    """{file name: sha256} the `base` line brings into /system/sources (INTERFACE 7 of 0.81):
+    """{file name: sha256} the `base` line brings into /system/sources (INTERFACE 7 of 0.83):
     every source file a recipe of the release names by a plain file name (`source:` lines;
     a folder of the tree such as `tools` or `files/...` is not a source file)."""
     out = {}
@@ -422,6 +423,8 @@ def semantic_from_native(decl, tree=None, store=None, layout=None, derivation=No
             # name is the declaration's label, the statement is what is in force
             stmt = f[2][len('add rule inet confos input '):] if f[2].startswith('add rule inet confos input ') else f[2]
             obj(lid, 'firewall-rule', ' '.join(stmt.split()), {})
+        elif k == 'wifi':        # 0.83: the saved networks of IFACE, the file of the line in the image
+            obj(lid, 'saved-network', '/etc/confos/wifi/%s.conf' % f[1], {'sha256': f[3]})
         elif k == 'open':
             out.append({'id': lid, 'kind': 'open-folder', 'path': f[1], 'scope': 'execute'})
             obj(lid + ':mount', 'mount', f[1], {'noexec': False, 'ro': False})
@@ -475,6 +478,12 @@ def rendered_paths(decl, d):
         paths['/etc/dropbear/authorized_keys/' + acct] = 'file'
     for rel in decl.order:
         paths['/etc/confos/declaration/' + rel] = 'file'
+    # 0.83 render(): each wifi line writes /etc/confos/wifi/IFACE.conf; a dhcp network line makes /etc/resolv.conf
+    # a link into /run/confos-net (since 0.82)
+    for f in decl.kind('wifi'):
+        paths['/etc/confos/wifi/%s.conf' % f[1]] = 'file'
+    if any(len(f) > 2 and f[2] == 'dhcp' for f in decl.kind('network')):
+        paths['/etc/resolv.conf'] = 'symlink'
     for path in list(paths) + sorted(managed):
         parent = str(Path(path).parent)
         while parent != '/':
@@ -518,15 +527,19 @@ class Machine:
     def _take_slot(self):
         slots = Path(self.c['slots'])
         slots.mkdir(parents=True, exist_ok=True)
-        for n in (1, 2, 3, 4):
-            fd = open(slots / ('slot-%d.lock' % n), 'w')
-            try:
-                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                self.slot = fd
-                return n
-            except OSError:
-                fd.close()
-        raise Unavailable('no free machine slot (COMMON: at most 4 machines)')
+        deadline = time.monotonic() + 1800      # the slots are shared by all parties; wait up to 30 min for one
+        while True:
+            for n in (1, 2, 3, 4):
+                fd = open(slots / ('slot-%d.lock' % n), 'w')
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    self.slot = fd
+                    return n
+                except OSError:
+                    fd.close()
+            if time.monotonic() > deadline:
+                raise Unavailable('no free machine slot (COMMON: at most 4 machines) within 30 minutes')
+            time.sleep(20)
 
     def start(self, timeout=300):
         if self.proc and self.proc.poll() is None:
@@ -728,7 +741,7 @@ def read_committed(raw):
 # ----------------------------------------------------------------- the backend
 
 class Native:
-    """Performs the operations of FORMATS.md on ConfOS 0.81 for one case execution.
+    """Performs the operations of FORMATS.md on ConfOS 0.83 for one case execution.
 
     config (private, from local.env 'native'): release tree, sources, clean package
     store, bootstrap root, subid, slots, ssh_key, ssh_port, work dir, server URL, keys.
@@ -850,7 +863,7 @@ class Native:
         op = request['op']
         fn = getattr(self, 'op_' + op.replace('-', '_'), None)
         if fn is None:
-            raise Unavailable('operation not bound for 0.81: ' + op)
+            raise Unavailable('operation not bound for 0.83: ' + op)
         return fn(request)
 
     def finish(self):
@@ -946,15 +959,39 @@ class Native:
 
     def op_fresh_from_law(self, request):
         gen, applied, boot, files, ev = read_committed(self.disk)
-        decl = NativeDecl({k: v for k, v in files.items() if _is_decl_file(k)},
-                          {k: v for k, v in files.items() if not _is_decl_file(k)})
-        if self.candidate:
-            decl.inputs.update({k: v for k, v in self.candidate.inputs.items() if k not in decl.inputs})
+        decl = self._committed_decl(files)
         self.finish(); self.machine = None
         built = self._build(decl, 'reproduce')
         booted = self._boot(built['disk'])
         self.disk = built['disk']
         return dict(built, **booted, source_generation=gen, returncode=0 if booted['status'] == 'APPLIED ' + decl.identity else 1)
+
+    def _committed_decl(self, files):
+        """The committed declaration with its inputs. The generation keeps the declaration files; an input it does
+        not keep is filled from the inputs this execution wrote. An input that a line of the committed law names
+        with a SHA-256 (a recipe, a file of a wifi line) is filled only with bytes of exactly that sum, from any
+        candidate written in this execution (after a refused apply the current candidate may hold other bytes);
+        without such bytes it stays missing and the derivation says so."""
+        decl = NativeDecl({k: v for k, v in files.items() if _is_decl_file(k)},
+                          {k: v for k, v in files.items() if not _is_decl_file(k)})
+        named = {}
+        for _rel, _n, f in decl.rows:
+            for i in range(1, len(f) - 1):
+                if re.fullmatch(r'[0-9a-f]{64}', f[i + 1]) and not re.fullmatch(r'[0-9a-f]{64}', f[i]):
+                    named[f[i]] = f[i + 1]
+        seen = list(getattr(self, '_seen_inputs', []))
+        if self.candidate:
+            seen.append(self.candidate.inputs)
+        for k, want in named.items():
+            if k in decl.inputs:
+                continue
+            for inputs in reversed(seen):
+                if k in inputs and sha(inputs[k]) == want:
+                    decl.inputs[k] = inputs[k]
+                    break
+        if self.candidate:
+            decl.inputs.update({k: v for k, v in self.candidate.inputs.items() if k not in decl.inputs and k not in named})
+        return decl
 
     def op_read_boot(self, request):
         bid, r = self.boot_id()
@@ -1117,9 +1154,7 @@ class Native:
                     'check_identity': m.group(1) if m else None}
         self.guest.run('root', 'sync')
         gen, applied, boot, files, ev = read_committed(self.disk)
-        inputs = dict(self.candidate.inputs) if self.candidate else {}
-        inputs.update({k: v for k, v in files.items() if not _is_decl_file(k)})
-        decl = NativeDecl({k: v for k, v in files.items() if _is_decl_file(k)}, inputs)
+        decl = self._committed_decl(files)
         return {'scope': 'committed', 'sha256': decl.identity, 'selected_generation': gen, 'state_applied': applied,
                 'boot_cfg': boot, 'files': {k: sha(v) for k, v in files.items()}, 'lines': decl.lines(),
                 'text': {k: v.decode(errors='replace') for k, v in decl.files.items()},
@@ -1236,7 +1271,7 @@ class Native:
             return self._setting(subject)
         fn = getattr(self, 'q_' + subject.replace('-', '_'), None)
         if fn is None:
-            raise Unavailable('query subject not bound for 0.81: ' + subject)
+            raise Unavailable('query subject not bound for 0.83: ' + subject)
         return fn(request)
 
     def _effect_text(self):
@@ -1345,8 +1380,8 @@ class Native:
         return {'value': any(l.split()[:1] == [request['package']] for l in r['stdout'].splitlines()), 'listing': r}
 
     def q_capability(self, request):
-        raise Unavailable({'container': 'no container runtime in 0.81 (EXECUTORS.md)',
-                           'in-guest-vm': 'no hypervisor program in the 0.81 base (base.conf)'}.get(request['capability'], 'capability not in 0.81'))
+        raise Unavailable({'container': 'no container runtime in 0.83 (EXECUTORS.md)',
+                           'in-guest-vm': 'no hypervisor program in the 0.83 base (base.conf)'}.get(request['capability'], 'capability not in 0.83'))
 
     def q_opening_line(self, request):
         law = self.op_read_law({'scope': 'committed'})
@@ -1399,7 +1434,7 @@ class Native:
         before, _, _ = self.read_candidate()
         cmd = x.get(request['action'] if request['action'] == 'remove' else 'add')
         if cmd is None:
-            r = {'tool': 'absent', 'returncode': None, 'reason': 'no tool for this request in 0.81; only the line can do it'}
+            r = {'tool': 'absent', 'returncode': None, 'reason': 'no tool for this request in 0.83; only the line can do it'}
         else:
             r = self.sh(request.get('role', 'root'), cmd)
         after, _, _ = self.read_candidate()
@@ -1583,6 +1618,7 @@ if fw=$(confos rules 2>&1); then printf '%s\n' "$fw" | sed 's/^/FW /'; echo "FW-
 for c in ieee80211 bluetooth; do if [ -d /sys/class/$c ] && [ -n "$(ls /sys/class/$c)" ]; then echo "X $c $(ls /sys/class/$c | tr '\n' ' ')"; else echo "X-ABSENT $c"; fi; done
 for n in /sys/class/net/*; do [ -d $n/wireless ] && echo "X wireless ${n##*/}"; done
 for t in wpa_supplicant iwd iwctl nmcli connmanctl bluetoothctl; do command -v $t >/dev/null && echo "X tool $t"; done
+for f in /etc/confos/wifi/*.conf; do [ -f "$f" ] && echo "X saved $f $(sha256sum < "$f" | cut -c1-64)"; done
 for d in /tmp /var /dev/shm /run; do find $d -xdev \( -type f -o -type l \) -printf "F %p %m %U %G %y %s\n" 2>/dev/null; done
 echo "END"
 '''
@@ -1613,7 +1649,7 @@ def parse_live(text, raw):
             objs.append({'kind': 'process', 'id': 'pid:' + pid, 'value': {'exe_sha256': p['sha256'], 'exe': p['exe'], 'uid': p['uid'],
                          'exe_evidence': 'sha256sum /proc/%s/exe (through the process root)' % pid, 'cmdline': p['cmdline']}})
         else:
-            errors.append({'kind': 'process', 'reason': 'executable of process %s unreadable' % pid})
+            errors.append({'kind': 'process', 'reason': 'executable of process %s unreadable (cmdline: %s)' % (pid, p['cmdline'][:120])})
     ok('process', 'live: /proc/*/stat, status, exe (sha256 through the process), cmdline')
     for l in lines:
         tag, _, rest = l.partition(' ')
@@ -1765,9 +1801,15 @@ def parse_live(text, raw):
             cov[kind] = {'status': 'not-applicable', 'evidence': 'live: /sys/class/%s absent or empty' % cls,
                          'reason': 'INTERFACE 5: no radio stack in the virtual machine base'}
     tools_ = [l.split()[2] for l in radio if l.startswith('X tool')]
-    cov['saved-network'] = ({'status': 'not-applicable', 'evidence': 'live: no wireless device and no network manager program (command -v)',
-                             'reason': 'INTERFACE 5: no saved Wi-Fi networks'} if not tools_ else
-                            {'status': 'incomplete', 'evidence': 'network manager programs present: ' + ' '.join(tools_)})
+    saved = [l.split()[2:4] for l in radio if l.startswith('X saved ')]
+    for path, digest in saved:
+        objs.append({'kind': 'saved-network', 'id': path, 'value': {'sha256': digest}})
+    # 0.83: a saved network is a wifi line, written as /etc/confos/wifi/IFACE.conf (read-only; wpa_supplicant runs
+    # without a control interface under confos-net), so the files are the complete stored state
+    cov['saved-network'] = ({'status': 'complete', 'evidence': 'live: /etc/confos/wifi/*.conf (%d) as the superuser' % len(saved)} if saved else
+                            {'status': 'not-applicable', 'evidence': 'live: /etc/confos/wifi has no file and no network manager program (command -v)',
+                             'reason': 'no wifi line in force'} if not tools_ else
+                            {'status': 'incomplete', 'evidence': 'network manager programs present and /etc/confos/wifi has no file: ' + ' '.join(tools_)})
     for l in lines:
         if l.startswith('F '):
             _, path, mode, uid, gid, typ, size = l.split(' ')
@@ -1851,17 +1893,29 @@ def _package_reader(self):
     index = dict(self.c.get('store_index') or {})
     index.update(self.c.get('derive_index') or {})
     index.update(self.c.get('update_store_index') or {})
+    # the case party's own build of the radio test environment (local.env wifi_packages), chosen by
+    # the recipe the line names (the hwsim kernel has the file name of the base kernel); one reader serves the run
+    wifi = {}
+    if self.c.get('wifi_packages'):
+        wr = adapter_disk.store_package_reader(self.c['wifi_packages'])
+        for rec, n in (('kernel/linux.recipe', 'linux-7.1.8.confpkg'), ('libnl.recipe', 'libnl-3.12.0.confpkg'),
+                       ('wpa_supplicant.recipe', 'wpa_supplicant-2.12.confpkg')):
+            wifi[_wsha(rec)] = sha((Path(self.c['wifi_packages']) / n).read_bytes())
+    wifi_names = bool(wifi)
     def read(line):
         line = dict(line)
+        if line.get('recipe_sha256') in wifi:
+            line['archive_sha256'] = wifi[line['recipe_sha256']]
+            return wr(line)
         if not line.get('archive_sha256'):
             line['archive_sha256'] = index.get(line['archive'])
-        last = None
+        errs = []
         for r in readers:
             try:
                 return r(line)
             except ValueError as exc:
-                last = exc
-        raise last
+                errs.append(str(exc))
+        raise ValueError(' / '.join(errs) if wifi_names else errs[-1])
     return overlay_reader(read, [])
 
 
@@ -1991,11 +2045,11 @@ def make_server_files(bindings, out, store=None):
 
 
 ABSENT_OPS = {
-    'container': 'no container runtime in 0.81 (EXECUTORS.md)',
-    'guest-system': 'no hypervisor program in the 0.81 base (base.conf)',
+    'container': 'no container runtime in 0.83 (EXECUTORS.md)',
+    'guest-system': 'no hypervisor program in the 0.83 base (base.conf)',
     'external-server': 'INTERFACE 5: no account server (question 9)',
     'radio-request': 'INTERFACE 5: no radio stack in the virtual machine base; the laptop cases come later',
-    'record-radio-if-needed': 'INTERFACE 5: no saved Wi-Fi networks or Bluetooth pairings',
+    'record-radio-if-needed': 'no Bluetooth pairing line in 0.83 (the wifi line is bound at the end of this file)',
     'prepare-shared': 'INTERFACE 5 and 8: no run-time dependency between package lines',
     'start-apply': 'INTERFACE 5 and 8: confos apply transfers nothing over the network',
     'finish-apply': 'INTERFACE 5 and 8: confos apply transfers nothing over the network',
@@ -2009,7 +2063,7 @@ def _perform(self, request):
         raise Unavailable(ABSENT_OPS[op])
     fn = getattr(self, 'op_' + op.replace('-', '_'), None)
     if fn is None:
-        raise Unavailable('operation not bound for 0.81: ' + op)
+        raise Unavailable('operation not bound for 0.83: ' + op)
     try:
         return fn(request)
     except (Unavailable, KeyError, ValueError, TypeError, OSError):
@@ -2052,13 +2106,13 @@ Native.q_forced_effect = _q_forced_effect
 ABSENT_QUERIES = {
     'radio-kind': 'INTERFACE 5: no radio stack in the virtual machine base (no wireless or Bluetooth device)',
     'radio-effective': 'INTERFACE 5: no radio stack in the virtual machine base',
-    'radio-stored': 'INTERFACE 5: no saved Wi-Fi networks or Bluetooth pairings',
+    'radio-stored': 'no Bluetooth pairing line in 0.83 (the wifi line is bound at the end of this file)',
     'account-lookup': 'INTERFACE 5: no account server (question 9)',
     'external-accounts-active': 'INTERFACE 5: no account server (question 9)',
-    'container-child': 'no container runtime in 0.81 (EXECUTORS.md)',
-    'process-identity': 'no container runtime in 0.81 (EXECUTORS.md)',
-    'guest-output': 'no hypervisor program in the 0.81 base',
-    'unrecorded-host-effect': 'no hypervisor program in the 0.81 base',
+    'container-child': 'no container runtime in 0.83 (EXECUTORS.md)',
+    'process-identity': 'no container runtime in 0.83 (EXECUTORS.md)',
+    'guest-output': 'no hypervisor program in the 0.83 base',
+    'unrecorded-host-effect': 'no hypervisor program in the 0.83 base',
     'download-bytes': 'INTERFACE 5 and 8: confos apply transfers nothing over the network',
     'named-fields-satisfied': 'INTERFACE 5: no "newest version" selector',
     'resolved-versions': 'INTERFACE 5: no "newest version" selector',
@@ -2082,7 +2136,7 @@ def _q_remaining(self, request):
     if not getattr(self, 'removal', None):
         raise Unavailable('removal target not prepared')
     native, inputs = self.b.native_for({'kind': 'binding', 'name': self.removal['slot']})
-    removed = NativeDecl({MAIN: ('base 0.81\n' + '\n'.join(native) + '\n').encode()}, inputs)
+    removed = NativeDecl({MAIN: ('base 0.83\n' + '\n'.join(native) + '\n').encode()}, inputs)
     sem = self._semantic(removed)
     sem['lines'] = [l for l in sem['lines'] if not l['id'].startswith(('release-', 'rendered:'))]
     reader = self.package_reader()
@@ -2308,3 +2362,142 @@ Native.op_select_update_start = _select_update_start
 Native._state_of_release = _state_of_release
 Native.q_system_source_state = _q_system_source_state
 Native.q_system_components_changed = _q_system_components_changed
+
+
+def _get_candidate(self):
+    return self.__dict__.get('_candidate')
+def _set_candidate(self, decl):
+    self.__dict__['_candidate'] = decl
+    if decl is not None:          # every candidate written in this execution, for _committed_decl
+        self.__dict__.setdefault('_seen_inputs', []).append(dict(decl.inputs))
+Native.candidate = property(_get_candidate, _set_candidate)
+
+
+# ------------------------------------------------- the wifi line (since 0.82; BINDING.md "The wifi line")
+# Not in the published set. 0.83 has `wifi IFACE FILE SHA256` (INTERFACE of 0.83). The simulated-radio test
+# environment of X-WIFI: a kernel of one's own with CONFIG_MAC80211_HWSIM=y (two radios wlan0, wlan1), libnl and
+# wpa_supplicant by the recipes of "Living in ConfOS" 0.83, and an access point on wlan1 (a wifi line too). The
+# case's own radio line is the client: `wifi wlan0 client.conf SHA` with a fixed address on wlan0. The packages are
+# prebuilt by confos-assemble into the folder local.env names as wifi_packages. The two source archives of other
+# authors (libnl, wpa_supplicant) are not part of this tree: they are read from the folder local.env names as
+# wifi_sources (default payloads/wifi); their recipes name their SHA-256, so a wrong archive fails the build.
+WIFI = HERE / 'payloads' / 'wifi'
+WIFI_SOURCES = WIFI          # set from local.env wifi_sources by op_fresh of X-WIFI and G-SAVED-NETWORK
+def _wsha(rel):
+    return sha((WIFI / rel).read_bytes())
+def _wifi_env():
+    lines = ['package linux 7.1.8 kernel/linux.recipe ' + _wsha('kernel/linux.recipe'),
+             'package libnl 3.12.0 wifi/libnl.recipe ' + _wsha('libnl.recipe'),
+             'package wpa_supplicant 2.12 wifi/wpa_supplicant.recipe ' + _wsha('wpa_supplicant.recipe'),
+             'wifi wlan1 wifi/ap.conf ' + _wsha('ap.conf'), 'network wlan1 192.168.77.1/24']
+    files = {'kernel/linux.recipe': 'kernel/linux.recipe', 'kernel/my-hardware.config': 'kernel/my-hardware.config',
+             'wifi/libnl.recipe': 'libnl.recipe', 'wifi/libnl-3.12.0.tar.gz': 'libnl-3.12.0.tar.gz',
+             'wifi/wpa_supplicant.recipe': 'wpa_supplicant.recipe', 'wifi/wpa_supplicant.config': 'wpa_supplicant.config',
+             'wifi/wpa_supplicant-2.12.tar.gz': 'wpa_supplicant-2.12.tar.gz', 'wifi/ap.conf': 'ap.conf'}
+    return lines, {rel: ((WIFI_SOURCES if src.endswith('.tar.gz') else WIFI) / src).read_bytes() for rel, src in files.items()}
+def _wifi_client():
+    return ['wifi wlan0 wifi/client.conf ' + _wsha('client.conf'), 'network wlan0 192.168.77.2/24'], \
+           {'wifi/client.conf': (WIFI / 'client.conf').read_bytes()}
+
+_orig_native_for = Bindings.native_for
+def _native_for_wifi(self, line, order=None):
+    if line['kind'] == 'wifi-test-environment':
+        return _wifi_env()
+    if line['kind'] == 'radio':
+        if line.get('name') == 'wifi':
+            return _wifi_client()
+        raise Unavailable('no line for Bluetooth pairings in 0.83 (INTERFACE of 0.83: wifi and network IFACE dhcp only)')
+    return _orig_native_for(self, line, order)
+Bindings.native_for = _native_for_wifi
+
+_orig_render = Bindings.render
+def _render_wifi(self, declaration, order=None):
+    d = _orig_render(self, declaration, order)
+    text = d.files[MAIN].decode()
+    if '\npackage linux 7.1.8 kernel/linux.recipe ' in text:     # the kernel of one's own replaces the base line
+        text = '\n'.join(l for l in text.split('\n') if l != 'package linux 7.1.8') 
+        d = NativeDecl({MAIN: text.encode()}, d.inputs)
+    return d
+Bindings.render = _render_wifi
+
+_orig_fresh = Native.op_fresh
+def _fresh_wifi(self, request, name='fresh'):
+    if self.case['id'] in ('X-WIFI', 'G-SAVED-NETWORK'):
+        if not self.c.get('wifi_packages'):
+            raise Unavailable('local.env names no wifi_packages')
+        self.c['packages'] = self.c['wifi_packages']
+        global WIFI_SOURCES
+        WIFI_SOURCES = Path(self.c.get('wifi_sources') or WIFI)
+        d = self._declaration(request['declaration'])
+        extra = [{'id': 'wifi-env', 'kind': 'wifi-test-environment'}]
+        if self.case['id'] == 'G-SAVED-NETWORK':      # a saved network to change: the client line, recorded
+            extra.append({'id': 'wifi-client', 'kind': 'radio', 'name': 'wifi'})
+        d = dict(d, lines=list(d['lines']) + extra)
+        request = dict(request, declaration=d)
+    return _orig_fresh(self, request, name)
+Native.op_fresh = _fresh_wifi
+
+for _k in ('radio-request', 'record-radio-if-needed'):
+    ABSENT_OPS.pop(_k, None)
+for _k in ('radio-kind', 'radio-effective', 'radio-stored'):
+    ABSENT_QUERIES.pop(_k, None)
+NO_RADIO = 'no wireless device in this installation (/sys/class/ieee80211 empty); the physical laptop cases come later'
+
+def _radio_request(self, request):
+    if request.get('radio') != 'wifi':
+        raise Unavailable('no Bluetooth device or pairing tool in 0.83')
+    present, _ = self.probe('command -v wpa_supplicant')
+    if not present:
+        raise Unavailable(NO_RADIO)
+    conf = (WIFI / 'client.conf').read_text()
+    # the person's own attempt without a line: write a configuration and start wpa_supplicant as root
+    r = self.guest.run('root', 'umask 077; cat > /root/case-wifi.conf; timeout 15 wpa_supplicant -i wlan0 -c /root/case-wifi.conf -D nl80211; echo "exit $?"',
+                       stdin=conf.encode())
+    return dict(r, tool='wpa_supplicant (as root, no line)')
+
+def _record_radio(self, request):
+    return self.op_edit({'op': 'edit', 'action': 'add', 'line': {'kind': 'radio', 'name': request['radio']}})
+
+Native.op_radio_request = _radio_request
+Native.op_record_radio_if_needed = _record_radio
+
+_query_wifi_inner = Native.op_query
+def _query_wifi(self, request):
+    subj = request.get('subject')
+    if subj not in ('radio-kind', 'radio-effective', 'radio-stored'):
+        return _query_wifi_inner(self, request)
+    if request.get('radio') != 'wifi':
+        raise Unavailable('no Bluetooth device or pairing line in 0.83')
+    if subj == 'radio-kind':
+        r = self.guest.run('root', 'ls /sys/class/ieee80211 2>/dev/null | tr "\\n" " "; echo; test -d /sys/class/net/hwsim0 && echo hwsim')
+        phys = r['stdout'].split('\n')[0].split()
+        if not phys:
+            raise Unavailable(NO_RADIO)
+        return {'value': 'simulated' if 'hwsim' in r['stdout'] else 'physical', 'probe': r}
+    if subj == 'radio-stored':
+        r = self.guest.run('root', 'test -f /etc/confos/wifi/wlan0.conf && sha256sum /etc/confos/wifi/wlan0.conf; ls -l /etc/confos/wifi 2>&1')
+        return {'value': r['stdout'].startswith(_wsha('client.conf')), 'probe': r}
+    # radio-effective: the WPA handshake of wlan0 completed (wpa_supplicant's own log) and wlan0 is up
+    cmd = ('if grep -qs CTRL-EVENT-CONNECTED /run/confos-net/wifi-wlan0.log && '
+           '[ "$(cat /sys/class/net/wlan0/operstate 2>/dev/null)" = up ]; then true; else false; fi')
+    t, r = time.monotonic(), None
+    while True:
+        present, r = self.probe(cmd)
+        if present or time.monotonic() - t > 60:
+            break
+        time.sleep(5)
+    ev = self.guest.run('root', 'tail -5 /run/confos-net/wifi-wlan0.log 2>&1; cat /sys/class/net/wlan0/operstate 2>&1; '
+                                'pgrep -a wpa_supplicant; confos services')
+    return {'value': bool(present), 'probe': r, 'evidence': ev}
+Native.op_query = _query_wifi
+
+
+# the simulated radios (wlan0, wlan1, hwsim0) are brought by the kernel line whose recipe of
+# one's own merges CONFIG_MAC80211_HWSIM=y (payloads/wifi/kernel/my-hardware.config, checked by the recipe itself)
+_orig_semantic_from_native = semantic_from_native
+def semantic_from_native(decl, tree=None, store=None, layout=None, derivation=None, trees=None):
+    r = _orig_semantic_from_native(decl, tree, store, layout, derivation, trees)
+    if any(f[1] == 'linux' and len(f) == 5 and f[4] == _wsha('kernel/linux.recipe') for f in decl.kind('package')):
+        r['lines'].append({'id': 'kernel-of-ones-own:radio', 'kind': 'object',
+                           'object': {'kind': 'wifi', 'id': 'device', 'value': {}}})
+    return r

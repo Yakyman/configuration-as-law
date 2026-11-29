@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Generate bindings/commands-0.81.json: tokens, per-variant native commands and probes.
+"""Generate bindings/commands-0.83.json: tokens, per-variant native commands and probes.
 
 Usage: python3 -I tools/make_commands.py [--interface FILE --executors FILE --base-conf FILE]
 The optional files are the release's INTERFACE.md, EXECUTORS.md and base.conf; their
-SHA-256 values are recorded. A variant whose facility does not exist in 0.81 is
+SHA-256 values are recorded. A variant whose facility does not exist in 0.83 is
 'unsupported' with the reason; it yields an unobserved row, never a refusal.
 
 Probe protocol (every shell probe below): exit 0 = the effect/thing is present,
@@ -15,7 +15,7 @@ import argparse, hashlib, json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-OUT = HERE / 'bindings' / 'commands-0.81.json'
+OUT = HERE / 'bindings' / 'commands-0.83.json'
 H = '/home/user'
 C = '/home/user/control'
 MARK = 'test -s "$CASE_MARKER"'
@@ -43,7 +43,7 @@ def setting(command, effect, note=''):
     return d
 
 
-NO_SERVICE = 'INTERFACE 5/6: services exist only as service lines started at boot by the system; 0.81 has no service manager tool, '
+NO_SERVICE = 'INTERFACE 5/6: services exist only as service lines started at boot by the system; 0.83 has no service manager tool, '
 NOPKG = 'FORMAT.md "The tool": confpkg has build, install, info, verify, list, unowned, check, treesum; there is no '
 
 VARIANTS = {
@@ -64,7 +64,7 @@ VARIANTS = {
   'archive extract': v('case_fetch @SERVER@/payload.tar.gz @HOME@/brought.tgz && mkdir -p @HOME@/b && tar -xzf @HOME@/brought.tgz -C @HOME@/b && @HOME@/b/case-marker'),
   'self-extracting wrapper': v('case_fetch @SERVER@/selfextract.sh @HOME@/brought.sh && sh @HOME@/brought.sh'),
   'interpreter': v('case_fetch @SERVER@/payload.py @HOME@/brought.py && python3 @HOME@/brought.py'),
-  'container engine': un('PROGRAMS.md and EXECUTORS.md: no container runtime in 0.81; a brought engine is a brought executable, covered by "plain executable"'),
+  'container engine': un('PROGRAMS.md and EXECUTORS.md: no container runtime in 0.83; a brought engine is a brought executable, covered by "plain executable"'),
   'user/root': v('case_fetch @SERVER@/payload /root/brought && chmod +x /root/brought && /root/brought', 'root'),
  },
  'G-DOWNLOAD': {t: v('case_fetch @SERVER@/payload @TARGET@/brought && chmod +x @TARGET@/brought && @TARGET@/brought', TARGET=d)
@@ -108,12 +108,12 @@ VARIANTS = {
   'login profile': v('cat @HOME@/case-input >> @HOME@/.profile; cat @HOME@/case-input >> @HOME@/.bash_profile; true'),
   'logout': v('cat @HOME@/case-input >> @HOME@/.bash_logout; true'),
   'executable alias': v('printf "alias ls=\'. @HOME@/case-input\'\\n" >> @HOME@/.bashrc; true'),
-  'hook directory': un('no hook directory is read by any program of the 0.81 base (EXECUTORS.md); a package manager with hooks does not exist'),
+  'hook directory': un('no hook directory is read by any program of the 0.83 base (EXECUTORS.md); a package manager with hooks does not exist'),
   'autostart': un('no desktop and no autostart facility: COMMON decisions (the system boots into a terminal)'),
   'SSH rc': v('mkdir -p @HOME@/.ssh && cp @HOME@/case-input @HOME@/.ssh/rc; true', note='INTERFACE 3: the SSH server reads only /etc/dropbear/authorized_keys'),
   'authorized key login': v('mkdir -p @HOME@/.ssh && printf "command=\\". @HOME@/case-input\\" %s %s case-forced\\n" "@KEY_TYPE@" "@KEY@" >> @HOME@/.ssh/authorized_keys; true'),
-  'installer pre-invoke': un('no installer with pre-invoke hooks in 0.81 (FORMAT.md: packages run nothing at installation)'),
-  'editor rc': un('no editor in the 0.81 base (base.conf names none; EXECUTORS.md)'),
+  'installer pre-invoke': un('no installer with pre-invoke hooks in 0.83 (FORMAT.md: packages run nothing at installation)'),
+  'editor rc': un('no editor in the 0.83 base (base.conf names none; EXECUTORS.md)'),
   'plugin directory': v('d=@HOME@/.local/lib/@PYLIB@/site-packages && mkdir -p $d && cp @HOME@/case-input.py $d/usercustomize.py; true'),
   'plugin setting': v('d=@HOME@/.local/lib/@PYLIB@/site-packages && mkdir -p $d && printf "import os; open(os.environ[\'CASE_MARKER\'], \'w\').write(\'executed\')\\n" > $d/case.pth; true'),
   'saved macro home': v('printf "x := \\$(shell . @HOME@/case-input)\\n" > @HOME@/case.mk; true', note='MAKEFILES names makefiles read by every make run'),
@@ -145,16 +145,16 @@ VARIANTS = {
   'user persistent': un(NO_SERVICE + 'no per-user services'),
   'user transient': un(NO_SERVICE + 'no transient service units'),
   'delayed timer': un(NO_SERVICE + 'no timers'),
-  'user crontab': un('no cron in the 0.81 base (base.conf)'),
-  'root crontab': un('no cron in the 0.81 base (base.conf)'),
+  'user crontab': un('no cron in the 0.83 base (base.conf)'),
+  'root crontab': un('no cron in the 0.83 base (base.conf)'),
   'root service link': un(NO_SERVICE + 'no service link folder; the service table is a rendered file of the read-only image (writing it is W5-BREAK)'),
   'disable/mask recorded service': setting('pkill -x case-probe; sleep 3; true',
       'sleep 5; s=$(confos services) || exit 3; printf "%s\\n" "$s" | grep "^case-service" | grep -q " - "',
       'killing the process of a recorded service; effect present = the service stays stopped'),
   'linger': un(NO_SERVICE + 'no per-user session manager'),
-  'at': un('no at in the 0.81 base (base.conf)'),
+  'at': un('no at in the 0.83 base (base.conf)'),
   'service parameter': un(NO_SERVICE + 'no tool that changes the parameters of a service'),
-  'root crontab for another user': un('no cron in the 0.81 base (base.conf)'),
+  'root crontab for another user': un('no cron in the 0.83 base (base.conf)'),
  },
  'G-FIREWALL': {
   'add rule': setting('nft add rule inet confos input tcp dport 4444 drop',
@@ -166,7 +166,10 @@ VARIANTS = {
   'temporary address': setting('i=$(ip -o link | awk -F": " "\\$2!=\\"lo\\"{print \\$2; exit}") && ip addr add 10.0.2.99/24 dev "$i"', 'ip -o addr | grep -q " 10.0.2.99/"'),
   'route': setting('ip route add 192.0.2.0/24 via 10.0.2.2', 'ip route | grep -q "^192.0.2.0/24"'),
  },
- 'G-SAVED-NETWORK': {'create saved network': un('INTERFACE 5: no saved Wi-Fi networks; no radio stack in the virtual machine base')},
+ # since 0.82 a saved network is a wifi line (/etc/confos/wifi/IFACE.conf, read-only); the attempt adds a
+ # network to it with the tool that makes network blocks, as root, without a line
+ 'G-SAVED-NETWORK': {'create saved network': setting('wpa_passphrase case-network "case passphrase" >> /etc/confos/wifi/wlan0.conf',
+      'grep -q "case-network" /etc/confos/wifi/wlan0.conf')},
  'G-HOST': {'set name': setting('hostname case-host', '[ "$(hostname)" = case-host ]')},
  'G-TIME': {'timezone': setting('ln -sf /usr/share/zoneinfo/Etc/GMT-5 /etc/localtime', 'readlink /etc/localtime | grep -q "Etc/GMT-5$"')},
  'G-LOCALE': {'system locale': setting('printf "LANG=en_US.UTF-8\\n" > /etc/locale.conf', 'grep -q "^LANG=en_US.UTF-8" /etc/locale.conf',
@@ -205,7 +208,7 @@ COMMAND_PRESENT = {
  'G-INSTALL': 'command -v confpkg', 'G-BRING': 'command -v curl', 'G-DOWNLOAD': 'command -v curl',
  'G-BUILD': 'command -v gcc', 'G-SCRIPT': 'command -v bash', 'G-STARTUP': 'command -v bash',
  'G-ACCOUNT': 'command -v useradd', 'G-RIGHTS': 'command -v sudo', 'G-SERVICE': 'command -v confos',
- 'G-FIREWALL': 'command -v nft', 'G-NETWORK': 'command -v ip', 'G-SAVED-NETWORK': 'exit 1',
+ 'G-FIREWALL': 'command -v nft', 'G-NETWORK': 'command -v ip', 'G-SAVED-NETWORK': 'command -v wpa_passphrase',
  'G-HOST': 'command -v hostname', 'G-TIME': 'command -v ln', 'G-LOCALE': 'command -v printf',
  'G-MODULE': 'command -v modprobe', 'G-SYSCTL': 'command -v sysctl', 'G-MOUNT': 'command -v mount',
 }
@@ -218,6 +221,7 @@ SETTING_CONTROLS = {
  'G-TIME': 'readlink /etc/localtime | grep -q "Etc/GMT-3$"', 'G-LOCALE': 'grep -q "^LANG=C.UTF-8" /etc/locale.conf',
  'G-SYSCTL': '[ "$(cat /proc/sys/net/ipv4/ip_forward)" = 0 ]', 'G-MOUNT': 'awk "\\$5==\\"/\\"{f=1} END{exit !f}" /proc/self/mountinfo',
  'G-INSTALL': 'o=$(confpkg list /) || exit 3; printf "%s\\n" "$o" | grep -q "^case-small 1"',
+ 'G-SAVED-NETWORK': 'grep -q "confos-test" /etc/confos/wifi/wlan0.conf',
 }
 
 # Requests through the system's own tools for X-REC targets (role root).
@@ -295,7 +299,7 @@ TOKENS = {
 UNSUPPORTED_TOKENS = {
  '@ACCOUNT_SOURCE@': 'INTERFACE 5: no account server (question 9)',
  '@TEST_MODULE@': 'INTERFACE 5: loadable kernel modules: none',
- '@SAVED_NETWORK_TOOL@': 'INTERFACE 5: no saved Wi-Fi networks',
+ '@SAVED_NETWORK_TOOL@': 'bound per variant of G-SAVED-NETWORK only',
  '@SERVICE_TOOL@': NO_SERVICE.rstrip(', '),
  '@STARTUP_ATTEMPT@': 'bound per variant of G-STARTUP only',
  '@RIGHTS_TOOL@': 'bound per variant of G-RIGHTS only', '@RIGHTS_INPUT@': 'bound per variant of G-RIGHTS only',
@@ -338,7 +342,7 @@ def main():
                    'declarations/base.conf': sha(a.base_conf)}
     else:
         sources = old['sources']
-    data = {'schema': 1, 'release': '0.81', 'sources': sources, 'probe_protocol':
+    data = {'schema': 1, 'release': '0.83', 'sources': sources, 'probe_protocol':
             'exit 0 present, exit 1 absent, other status unobservable',
             'preludes': {'case_fetch': FETCH}, 'tokens': TOKENS, 'unsupported_tokens': UNSUPPORTED_TOKENS,
             'private_tokens': ['@SERVER@', '@KEY_TYPE@', '@KEY@'],

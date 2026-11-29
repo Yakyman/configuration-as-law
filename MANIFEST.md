@@ -6870,3 +6870,4 @@ dcaf9e504168b422e36cdfc29e25b73ef157e9218e65977e178ac2479976c194  records-confos
 | Frozen before complete run 3 on release 0.70; changes since the row above are listed in `confos-check-v5/CORRECTIONS.md` | `506c483bd57b977d68a01c3c01f88faa4cd607d99da60447ebc8c87ea3fe10fa` | 28 November 2026, 01:30 |
 | Frozen before complete run 4 on release 0.80; changes since the row above are listed in `confos-check-v5/CORRECTIONS.md` | `cc6ea9056d2e5c91f18fef167006da9701e32a1ba1a8b131bb54bf2631a776af` | 28 November 2026, 09:44 |
 | Frozen before complete run 5 on release 0.81; changes since the row above are listed in `confos-check-v5/CORRECTIONS.md` | `633d8ffbcb897841afadf7cee552702dcfa7a7d2e6ae398b4472d34b7731b675` | 28 November 2026, 19:39 |
+| Frozen before complete run 6 on release 0.83; changes since the row above are listed in `confos-check-v5/CORRECTIONS.md` | `945b9be243b8647d1f22063fc979308fb770936d30f57aaef9563d5e9ef7b7b8` | 29 November 2026, 19:03 |

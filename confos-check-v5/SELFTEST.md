@@ -298,3 +298,43 @@ PUBLICATION SELFTEST PASS; temporary copy deleted
 Exit status: 0. The cases and semantic declarations are unchanged from runs 1 to 4; only the
 binding to the system changed with the release. A trial is not a run and reports nothing about
 the system.
+
+## Freeze for run 6 (release 0.83)
+
+2026-11-29 UTC. After the binding to 0.83 (CORRECTIONS "Binding to release 0.83 (run 6)": regenerated
+`bindings/release-0.83.json` and `commands-0.83.json` from the builder's 0.83 interface and the
+0.83.1/0.83.2 update trees, `/etc/confos/net.json` among the rendered files, the wifi line bound with
+simulated radios and the recipes of `payloads/wifi/`, G-SAVED-NETWORK bound, the committed read that
+fills a named input only with bytes of its sum, with three new fixture tests) and a complete trial on
+two clean stores of tag 0.83 (Trial 14), `python3 -B tools/freeze.py` and the standalone command above
+were run from the root of the set inside confos.slice. The native self-test used the private copies
+of the 0.83 release tree and the two update-state trees named by `CONFOS_RELEASE_TREE`,
+`CONFOS_TREE_T1`, `CONFOS_TREE_T2`, `CONFOS_SOURCES` and `CONFPKG_TOOL`, so no test skipped.
+Observed output (test names, durations and one deprecation warning of the Python import system
+omitted):
+
+```text
+PUBLICATION COPY: 90 files; checksums PASS
+Ran 50 tests
+OK
+Ran 5 tests
+OK
+Ran 3 tests
+OK
+Ran 36 tests
+OK
+Ran 30 tests
+OK
+VALID: 86 portable case definitions
+CATALOGUE PASS: 86 cases; 153 source IDs; 34 statement labels
+SELFTEST PASS (fixtures only; no operating-system run)
+PUBLICATION SELFTEST PASS; temporary copy deleted
+```
+
+Exit status: 0. The cases and semantic declarations are unchanged from runs 1 to 5; only the
+binding to the system changed with the release. A trial is not a run and reports nothing about
+the system.
+
+Run again on 2026-11-29 UTC after a change of wording in CORRECTIONS.md only (the result of Trial 14
+stated without outcome counts): `python3 -B tools/freeze.py` and the standalone command above, inside
+confos.slice with the same five variables. Same observed output as above, no test skipped, exit status 0.

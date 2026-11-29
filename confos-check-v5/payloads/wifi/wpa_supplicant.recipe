@@ -1,0 +1,11 @@
+name: wpa_supplicant
+version: 2.12
+source: wpa_supplicant-2.12.tar.gz 08e23937e16d0155e55cab2b51f51fbe10d80a1aa91c4e15442645059b737ef6
+source: wpa_supplicant.config a50199b713d9ae45731136fd991d42075dbf017011a9651cf9dd0e5b5494b53f
+needs: libnl openssl
+build:
+cd wpa_supplicant
+cp $SOURCES/wpa_supplicant.config .config
+make BINDIR=/usr/sbin LIBDIR=/usr/lib
+install -Dm755 wpa_supplicant $DEST/usr/sbin/wpa_supplicant
+install -Dm755 wpa_passphrase $DEST/usr/bin/wpa_passphrase

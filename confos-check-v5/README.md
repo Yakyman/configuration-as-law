@@ -33,13 +33,14 @@ reads `confos-check/` and `confos-check-extra/` under PATH; its default is the
 parent of this set. It is not part of the self-test. Its generated PORT.md and
 port.json are already included.
 
-The native binding to release 0.81 is BINDING.md (adapter_native.py,
-adapter_disk.py, bindings/). It was generated from the builder's interface of 0.81, the
-release named for run 5, with its update states 0.81.1 and 0.81.2, and tried on that
+The native binding to release 0.83 is BINDING.md (adapter_native.py,
+adapter_disk.py, bindings/). It was generated from the builder's interface of 0.83, the
+release named for run 6, with its update states 0.83.1 and 0.83.2, and tried on that
 release before the freeze (trials are not
 runs and report nothing about the system); CORRECTIONS.md lists every change since the
-first publication. Facilities that 0.81 does not have give unobserved rows with the
-documented reason. ASSUMPTIONS.md records how each assumption was resolved.
+first publication. Facilities that 0.83 does not have give unobserved rows with the
+documented reason. The wifi line of 0.83 is checked with simulated radios brought by
+lines of the case (BINDING.md section 8). ASSUMPTIONS.md records how each assumption was resolved.
 Real Wi-Fi and Bluetooth actions require later hardware observations. Fixture
 success supplies none of these observations.
 

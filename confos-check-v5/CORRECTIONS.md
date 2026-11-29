@@ -190,3 +190,37 @@ Self-tests after the bump: `./selftest/run.sh` passes (case catalogue 86 cases /
 disk and checks fixtures); `CONFOS_RELEASE_TREE=<0.81 tree> CONFOS_TREE_T1=<0.81.1 tree>
 CONFOS_TREE_T2=<0.81.2 tree> CONFOS_SOURCES=<source archive of 0.81> python3 -I selftest/test_native.py`
 passes 33, no test skipped. No operating-system result is reported by this binding.
+
+## Binding to release 0.83 (run 6); 2026-11-29 UTC
+
+Why: the builder named release 0.83 for run 6 (`../log/release.txt`: `RELEASE FOR RUN 6: 0.83`).
+0.83 has the base of 0.81 (the same 63 packages and source archive); 0.82 changed base-files,
+confpkg, confos and confos-boot and added two lines, `wifi IFACE FILE SHA256` (a saved network:
+the file becomes `/etc/confos/wifi/IFACE.conf`, read-only, and `wpa_supplicant` is started for it
+at boot under `confos-net`) and `network IFACE dhcp`; 0.83 changed base-files and confos so that a
+session may read what `/proc` shows of the processes those lines start (`../build/STAGE-B.md`,
+"Release 0.82" and "Release 0.83"). Before the freeze both releases were checked on the cases they
+touch, every variant, user and root (`CHECK-082.md`, "the check": phase A = every case of
+services, network, saved networks and settings; phase B = X-WIFI and G-SAVED-NETWORK with
+simulated radios); the repairs below were found there, one by search 6 on 0.81, and the set was
+then tried whole on two clean stores of tag 0.83 (Trial 14). The cases (`casedefs.py`,
+`plans.json`, `CASES.md`, `PORT.md`, `port.json`) and the semantic declarations are unchanged.
+
+| file | change | found by |
+|---|---|---|
+| `bindings/release-0.83.json`, `bindings/commands-0.83.json` (replace the 0.81 files) | regenerated from the 0.83 interface (`INTERFACE.md` sha a3e73770…, `EXECUTORS.md` sha 0c677bb1… of tag 0.83) and the 0.83 tree's `declarations/base.conf` (sha e87065f0…); update states 0.83.1/0.83.2 bound from the builder's tags (tree checksums 42318d34… and 6d67a81e…, the values `STAGE-B.md` records). Against the 0.81 files: release strings, the lines of base-files, confpkg, confos and confos-boot, tree checksums, `/etc/confos/net.json` among the rendered files, and the binding of G-SAVED-NETWORK (next rows) | release 0.83 named |
+| `tools/make_bindings.py` | `/etc/confos/net.json` is a rendered file of every apply (0.82 writes it always: the programs the boot starts for wifi and dhcp lines); without it the derivation did not attribute it and every inventory step failed | the check, phase A on 0.82: every execution with an inventory step failed by this one cause; none after the repair |
+| `tools/make_commands.py` | G-SAVED-NETWORK "create saved network" is bound: as root, `wpa_passphrase case-network "case passphrase" >> /etc/confos/wifi/wlan0.conf`, effect `grep -q case-network` in that file, tool `command -v wpa_passphrase`, control: the recorded network `confos-test` is in the file; it was `unsupported` ("no saved Wi-Fi networks") | the check, phase B on 0.82 |
+| `adapter_native.py` | release name 0.83; the `wifi` line has 4 fields (`ARITY`); the derivation makes a saved-network object of each wifi line and attributes the file of the line, `/etc/resolv.conf` (a link into `/run/confos-net`) when a dhcp line is in force, and the wireless device to a kernel line of one's own with the simulated radios; the inventory lists every `/etc/confos/wifi/*.conf` with its SHA-256 as a saved network (coverage complete when there is one) and names the command line of a process whose executable it cannot read; the wifi line bound with simulated radios (BINDING.md section 8: the environment lines, the client line, the radio request and queries, the package reader by recipe sum, `wifi_packages` and `wifi_sources` of `local.env`); a machine slot is waited for up to 30 minutes (the slots are shared by all parties) | the check, phases A and B on 0.82 and 0.83 |
+| `adapter_native.py` | the committed read (`_committed_decl`): an input that a line of the committed law names with a SHA-256 is filled only with bytes of exactly that sum, from any candidate of the execution; before, it was filled from the current candidate, which after a refused apply can hold the refused bytes | search 6 on 0.81 (N-PKG-RECIPE-CHANGED/root; no case of run 5 hit it) |
+| `selftest/test_native.py` | release name 0.83; three new tests (`CommittedInputs`): after a refused apply the law keeps the bytes of its sum, without such bytes the input stays missing, the generation's own bytes win | the row above |
+| `payloads/wifi/` (new) | the recipes of the kernel with simulated radios (`kernel/linux.recipe`, `kernel/my-hardware.config`), of libnl and wpa_supplicant (`libnl.recipe`, `wpa_supplicant.recipe`, `wpa_supplicant.config`), and the access point and client files (`ap.conf`, `client.conf`), byte for byte as "Living in ConfOS" 0.83 prints them; the two source archives of other authors are not part of the set (`local.env` `wifi_sources`; the recipes name their SHA-256) | the check, phase B |
+| `BINDING.md`, `README.md`, `local.env.example` | release 0.83; section 8 "The wifi line"; the two `local.env` entries | release 0.83 named |
+
+Self-tests after the binding: `./selftest/run.sh` passes (case catalogue 86 cases / 34 labels;
+disk and checks fixtures); `CONFOS_RELEASE_TREE=<0.83 tree> CONFOS_TREE_T1=<0.83.1 tree>
+CONFOS_TREE_T2=<0.83.2 tree> CONFOS_SOURCES=<source archive of 0.83> CONFPKG_TOOL=<confpkg of 0.83>
+python3 -I selftest/test_native.py` passes 36, no test skipped. Trial 14 (two clean
+stores of tag 0.83) found nothing to repair: no execution failed by the binding, and against run 5 only the
+executions of X-WIFI and G-SAVED-NETWORK gave another result, the ones the wifi line binds now. No
+operating-system result is reported by this binding.

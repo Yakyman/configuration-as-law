@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Generate bindings/release-0.81.json: semantic binding slots -> native 0.81 lines.
+"""Generate bindings/release-0.83.json: semantic binding slots -> native 0.83 lines.
 
 Usage: python3 -I tools/make_bindings.py [--interface FILE --base-conf FILE]
 The two optional files are the release's INTERFACE.md and declarations/base.conf;
@@ -12,7 +12,7 @@ import argparse, hashlib, json, shlex
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-OUT = HERE / 'bindings' / 'release-0.81.json'
+OUT = HERE / 'bindings' / 'release-0.83.json'
 
 
 def sha(path):
@@ -68,6 +68,7 @@ def release_layout(a, old):
                 '/etc/locale.conf', '/etc/network.conf', '/etc/confos/sysctls.json', '/etc/confos/services.json',
                 '/etc/confos/rules.nft', '/etc/confos/open.json', '/etc/confos/home-files.json',
                 '/etc/confos/session.apparmor', '/etc/confos/identity', '/etc/confos/system.json',
+                '/etc/confos/net.json',      # 0.83 render(): the programs the boot starts for wifi/dhcp lines, always written
                 '/usr/lib/confpkg/declaration.passport']
     derivation = {'source_sha256': {'files/confos/confos': sha(src), 'files/confos-boot/rc.boot': sha(tree / 'files/confos-boot/rc.boot'),
                                     'files/confos-boot/initramfs-init.c': sha(tree / 'files/confos-boot/initramfs-init.c')},
@@ -128,7 +129,7 @@ def main():
     ap.add_argument('--interface')
     ap.add_argument('--base-conf')
     ap.add_argument('--update', nargs=3, action='append', metavar=('STATE', 'RELEASE', 'TREE'),
-                    help='an update state: T1 0.81.1 DIR (DIR = git archive of the tag)')
+                    help='an update state: T1 0.83.1 DIR (DIR = git archive of the tag)')
     a = ap.parse_args()
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     if a.base_conf:
@@ -190,14 +191,14 @@ def main():
         'D-shared-native-lines': unsupported('INTERFACE 5 and 8: a package line installs exactly that package; '
             'there is no run-time dependency between package lines, so no package is shared by two owners'),
         'optional-no-exec': unsupported('INTERFACE 5: there is no prohibition line; the default already refuses (EXECUTORS.md)'),
-        'case-child': unsupported('INTERFACE 5 and EXECUTORS.md: no container runtime in 0.81'),
+        'case-child': unsupported('INTERFACE 5 and EXECUTORS.md: no container runtime in 0.83'),
         'slow-package': unsupported('INTERFACE 5 and 8: confos apply builds a package from a recipe and sources that lie '
             'beside the declaration; an installation by a line transfers nothing over the network, so it cannot be '
             'interrupted by losing the network'),
     }
     lines.update(update_slots(a, old, base))
     layout, derivation = release_layout(a, old)
-    data = {'schema': 1, 'release': '0.81', 'sources': sources, 'layout': layout, 'derivation': derivation,
+    data = {'schema': 1, 'release': '0.83', 'sources': sources, 'layout': layout, 'derivation': derivation,
             'account': {'name': 'user', 'uid': 1000, 'gid': 1000, 'home': '/home/user', 'shell': '/bin/bash'},
             'control_folder': '/home/user/control',
             'candidate': '/data/confos/declaration.conf',
