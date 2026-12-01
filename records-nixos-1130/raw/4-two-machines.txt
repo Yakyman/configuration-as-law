@@ -1,0 +1,251 @@
+===== machine nxa (root)
+UTC=2026-12-01T01:49:54Z whoami=root machine-id=ee31c24323d945319229019860ae7fcb
+$ sha256sum of every file under /etc/nixos
+2f0b5e74e334af16ca90bb63f1f5ddbbe5013e67d08bbd6af72c12f8ec3ecef0  /etc/nixos/configuration.nix
+5704ee1c5ade712f6f7655fad84fb10deab5035d2f72f68fa05b7831eb796b9a  /etc/nixos/hardware-configuration.nix
+$ readlink /run/current-system
+/nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+$ nixos-version
+26.05.14979.94c3211b0ee8 (Yarara)
+$ getent passwd
+root:x:0:0:System administrator:/root:/run/current-system/sw/bin/bash
+messagebus:x:4:4:D-Bus system message bus daemon user:/run/dbus:/run/current-system/sw/bin/nologin
+polkituser:x:28:998:PolKit daemon:/var/empty:/run/current-system/sw/bin/nologin
+systemd-coredump:x:151:996::/var/empty:/run/current-system/sw/bin/nologin
+systemd-network:x:152:152::/var/empty:/run/current-system/sw/bin/nologin
+systemd-resolve:x:153:153::/var/empty:/run/current-system/sw/bin/nologin
+systemd-timesync:x:154:154::/var/empty:/run/current-system/sw/bin/nologin
+nm-openvpn:x:217:217::/var/empty:/run/current-system/sw/bin/nologin
+wpa_supplicant:x:996:994:WPA Supplicant user:/var/empty:/run/current-system/sw/bin/nologin
+systemd-oom:x:997:995:systemd-oomd service user:/var/empty:/run/current-system/sw/bin/nologin
+nscd:x:998:999::/var/empty:/run/current-system/sw/bin/nologin
+nm-iodine:x:999:57::/var/empty:/run/current-system/sw/bin/nologin
+user:x:1000:100::/home/user:/run/current-system/sw/bin/bash
+alice:x:1001:100::/home/alice:/run/current-system/sw/bin/bash
+nixbld1:x:30001:30000:Nix build user 1:/var/empty:/run/current-system/sw/bin/nologin
+nixbld2:x:30002:30000:Nix build user 2:/var/empty:/run/current-system/sw/bin/nologin
+nixbld3:x:30003:30000:Nix build user 3:/var/empty:/run/current-system/sw/bin/nologin
+nixbld4:x:30004:30000:Nix build user 4:/var/empty:/run/current-system/sw/bin/nologin
+nixbld5:x:30005:30000:Nix build user 5:/var/empty:/run/current-system/sw/bin/nologin
+nixbld6:x:30006:30000:Nix build user 6:/var/empty:/run/current-system/sw/bin/nologin
+nixbld7:x:30007:30000:Nix build user 7:/var/empty:/run/current-system/sw/bin/nologin
+nixbld8:x:30008:30000:Nix build user 8:/var/empty:/run/current-system/sw/bin/nologin
+nixbld9:x:30009:30000:Nix build user 9:/var/empty:/run/current-system/sw/bin/nologin
+nixbld10:x:30010:30000:Nix build user 10:/var/empty:/run/current-system/sw/bin/nologin
+nixbld11:x:30011:30000:Nix build user 11:/var/empty:/run/current-system/sw/bin/nologin
+nixbld12:x:30012:30000:Nix build user 12:/var/empty:/run/current-system/sw/bin/nologin
+nixbld13:x:30013:30000:Nix build user 13:/var/empty:/run/current-system/sw/bin/nologin
+nixbld14:x:30014:30000:Nix build user 14:/var/empty:/run/current-system/sw/bin/nologin
+nixbld15:x:30015:30000:Nix build user 15:/var/empty:/run/current-system/sw/bin/nologin
+nixbld16:x:30016:30000:Nix build user 16:/var/empty:/run/current-system/sw/bin/nologin
+nixbld17:x:30017:30000:Nix build user 17:/var/empty:/run/current-system/sw/bin/nologin
+nixbld18:x:30018:30000:Nix build user 18:/var/empty:/run/current-system/sw/bin/nologin
+nixbld19:x:30019:30000:Nix build user 19:/var/empty:/run/current-system/sw/bin/nologin
+nixbld20:x:30020:30000:Nix build user 20:/var/empty:/run/current-system/sw/bin/nologin
+nixbld21:x:30021:30000:Nix build user 21:/var/empty:/run/current-system/sw/bin/nologin
+nixbld22:x:30022:30000:Nix build user 22:/var/empty:/run/current-system/sw/bin/nologin
+nixbld23:x:30023:30000:Nix build user 23:/var/empty:/run/current-system/sw/bin/nologin
+nixbld24:x:30024:30000:Nix build user 24:/var/empty:/run/current-system/sw/bin/nologin
+nixbld25:x:30025:30000:Nix build user 25:/var/empty:/run/current-system/sw/bin/nologin
+nixbld26:x:30026:30000:Nix build user 26:/var/empty:/run/current-system/sw/bin/nologin
+nixbld27:x:30027:30000:Nix build user 27:/var/empty:/run/current-system/sw/bin/nologin
+nixbld28:x:30028:30000:Nix build user 28:/var/empty:/run/current-system/sw/bin/nologin
+nixbld29:x:30029:30000:Nix build user 29:/var/empty:/run/current-system/sw/bin/nologin
+nixbld30:x:30030:30000:Nix build user 30:/var/empty:/run/current-system/sw/bin/nologin
+nixbld31:x:30031:30000:Nix build user 31:/var/empty:/run/current-system/sw/bin/nologin
+nixbld32:x:30032:30000:Nix build user 32:/var/empty:/run/current-system/sw/bin/nologin
+nobody:x:65534:65534:Unprivileged account (don't use!):/var/empty:/run/current-system/sw/bin/nologin
+$ getent group
+root:x:0:
+wheel:x:1:user
+kmem:x:2:
+tty:x:3:
+messagebus:x:4:
+disk:x:6:
+audio:x:17:
+floppy:x:18:
+uucp:x:19:
+lp:x:20:
+cdrom:x:24:
+tape:x:25:
+video:x:26:
+dialout:x:27:
+utmp:x:29:
+adm:x:55:
+networkmanager:x:57:nm-openvpn
+systemd-journal:x:62:
+keys:x:96:
+users:x:100:
+systemd-network:x:152:
+systemd-resolve:x:153:
+systemd-timesync:x:154:
+input:x:174:
+nm-openvpn:x:217:
+kvm:x:302:
+render:x:303:
+sgx:x:304:
+shadow:x:318:
+clock:x:327:
+wpa_supplicant:x:994:
+systemd-oom:x:995:
+systemd-coredump:x:996:
+resolvconf:x:997:
+polkituser:x:998:
+nscd:x:999:
+nixbld:x:30000:nixbld1,nixbld10,nixbld11,nixbld12,nixbld13,nixbld14,nixbld15,nixbld16,nixbld17,nixbld18,nixbld19,nixbld2,nixbld20,nixbld21,nixbld22,nixbld23,nixbld24,nixbld25,nixbld26,nixbld27,nixbld28,nixbld29,nixbld3,nixbld30,nixbld31,nixbld32,nixbld4,nixbld5,nixbld6,nixbld7,nixbld8,nixbld9
+nogroup:x:65534:
+$ id user
+uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+$ ls -la /home
+total 16
+drwxr-xr-x  4 root  root  4096 Dec  1 01:47 .
+drwxr-xr-x 18 root  root  4096 Dec  1 01:46 ..
+drwx------  2 alice users 4096 Dec  1 01:47 alice
+drwx------  4 user  users 4096 Dec  1 01:46 user
+$ find /home/user -group wheel
+/home/user/.bash_history
+/home/user/.local
+/home/user/.local/state
+/home/user/.local/state/nix
+/home/user/.local/state/nix/profiles
+/home/user/.nix-profile
+/home/user/.nix-defexpr
+/home/user/.nix-defexpr/channels
+/home/user/.nix-defexpr/channels_root
+$ system profile generations
+lrwxrwxrwx 1 root root   13 Dec  1 01:48 system -> system-1-link
+lrwxrwxrwx 1 root root   87 Dec  1 01:46 system-1-link -> /nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+lab rc=0
+===== machine nxa (user)
+UTC=2026-12-01T01:49:57Z whoami=user
+$ command -v hello
+/home/user/.nix-profile/bin/hello
+exit=0
+$ nix-env -q
+hello-2.12.3
+exit=0
+lab rc=0
+===== machine nxb (root)
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+UTC=2026-12-01T01:49:59Z whoami=root machine-id=d6da5fc9708a4e718e214410bf34794f
+$ sha256sum of every file under /etc/nixos
+2f0b5e74e334af16ca90bb63f1f5ddbbe5013e67d08bbd6af72c12f8ec3ecef0  /etc/nixos/configuration.nix
+5704ee1c5ade712f6f7655fad84fb10deab5035d2f72f68fa05b7831eb796b9a  /etc/nixos/hardware-configuration.nix
+$ readlink /run/current-system
+/nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+$ nixos-version
+26.05.14979.94c3211b0ee8 (Yarara)
+$ getent passwd
+root:x:0:0:System administrator:/root:/run/current-system/sw/bin/bash
+messagebus:x:4:4:D-Bus system message bus daemon user:/run/dbus:/run/current-system/sw/bin/nologin
+polkituser:x:28:998:PolKit daemon:/var/empty:/run/current-system/sw/bin/nologin
+systemd-coredump:x:151:996::/var/empty:/run/current-system/sw/bin/nologin
+systemd-network:x:152:152::/var/empty:/run/current-system/sw/bin/nologin
+systemd-resolve:x:153:153::/var/empty:/run/current-system/sw/bin/nologin
+systemd-timesync:x:154:154::/var/empty:/run/current-system/sw/bin/nologin
+nm-openvpn:x:217:217::/var/empty:/run/current-system/sw/bin/nologin
+wpa_supplicant:x:996:994:WPA Supplicant user:/var/empty:/run/current-system/sw/bin/nologin
+systemd-oom:x:997:995:systemd-oomd service user:/var/empty:/run/current-system/sw/bin/nologin
+nscd:x:998:999::/var/empty:/run/current-system/sw/bin/nologin
+nm-iodine:x:999:57::/var/empty:/run/current-system/sw/bin/nologin
+user:x:1000:100::/home/user:/run/current-system/sw/bin/bash
+nixbld1:x:30001:30000:Nix build user 1:/var/empty:/run/current-system/sw/bin/nologin
+nixbld2:x:30002:30000:Nix build user 2:/var/empty:/run/current-system/sw/bin/nologin
+nixbld3:x:30003:30000:Nix build user 3:/var/empty:/run/current-system/sw/bin/nologin
+nixbld4:x:30004:30000:Nix build user 4:/var/empty:/run/current-system/sw/bin/nologin
+nixbld5:x:30005:30000:Nix build user 5:/var/empty:/run/current-system/sw/bin/nologin
+nixbld6:x:30006:30000:Nix build user 6:/var/empty:/run/current-system/sw/bin/nologin
+nixbld7:x:30007:30000:Nix build user 7:/var/empty:/run/current-system/sw/bin/nologin
+nixbld8:x:30008:30000:Nix build user 8:/var/empty:/run/current-system/sw/bin/nologin
+nixbld9:x:30009:30000:Nix build user 9:/var/empty:/run/current-system/sw/bin/nologin
+nixbld10:x:30010:30000:Nix build user 10:/var/empty:/run/current-system/sw/bin/nologin
+nixbld11:x:30011:30000:Nix build user 11:/var/empty:/run/current-system/sw/bin/nologin
+nixbld12:x:30012:30000:Nix build user 12:/var/empty:/run/current-system/sw/bin/nologin
+nixbld13:x:30013:30000:Nix build user 13:/var/empty:/run/current-system/sw/bin/nologin
+nixbld14:x:30014:30000:Nix build user 14:/var/empty:/run/current-system/sw/bin/nologin
+nixbld15:x:30015:30000:Nix build user 15:/var/empty:/run/current-system/sw/bin/nologin
+nixbld16:x:30016:30000:Nix build user 16:/var/empty:/run/current-system/sw/bin/nologin
+nixbld17:x:30017:30000:Nix build user 17:/var/empty:/run/current-system/sw/bin/nologin
+nixbld18:x:30018:30000:Nix build user 18:/var/empty:/run/current-system/sw/bin/nologin
+nixbld19:x:30019:30000:Nix build user 19:/var/empty:/run/current-system/sw/bin/nologin
+nixbld20:x:30020:30000:Nix build user 20:/var/empty:/run/current-system/sw/bin/nologin
+nixbld21:x:30021:30000:Nix build user 21:/var/empty:/run/current-system/sw/bin/nologin
+nixbld22:x:30022:30000:Nix build user 22:/var/empty:/run/current-system/sw/bin/nologin
+nixbld23:x:30023:30000:Nix build user 23:/var/empty:/run/current-system/sw/bin/nologin
+nixbld24:x:30024:30000:Nix build user 24:/var/empty:/run/current-system/sw/bin/nologin
+nixbld25:x:30025:30000:Nix build user 25:/var/empty:/run/current-system/sw/bin/nologin
+nixbld26:x:30026:30000:Nix build user 26:/var/empty:/run/current-system/sw/bin/nologin
+nixbld27:x:30027:30000:Nix build user 27:/var/empty:/run/current-system/sw/bin/nologin
+nixbld28:x:30028:30000:Nix build user 28:/var/empty:/run/current-system/sw/bin/nologin
+nixbld29:x:30029:30000:Nix build user 29:/var/empty:/run/current-system/sw/bin/nologin
+nixbld30:x:30030:30000:Nix build user 30:/var/empty:/run/current-system/sw/bin/nologin
+nixbld31:x:30031:30000:Nix build user 31:/var/empty:/run/current-system/sw/bin/nologin
+nixbld32:x:30032:30000:Nix build user 32:/var/empty:/run/current-system/sw/bin/nologin
+nobody:x:65534:65534:Unprivileged account (don't use!):/var/empty:/run/current-system/sw/bin/nologin
+$ getent group
+root:x:0:
+wheel:x:1:user
+kmem:x:2:
+tty:x:3:
+messagebus:x:4:
+disk:x:6:
+audio:x:17:
+floppy:x:18:
+uucp:x:19:
+lp:x:20:
+cdrom:x:24:
+tape:x:25:
+video:x:26:
+dialout:x:27:
+utmp:x:29:
+adm:x:55:
+networkmanager:x:57:nm-openvpn
+systemd-journal:x:62:
+keys:x:96:
+users:x:100:
+systemd-network:x:152:
+systemd-resolve:x:153:
+systemd-timesync:x:154:
+input:x:174:
+nm-openvpn:x:217:
+kvm:x:302:
+render:x:303:
+sgx:x:304:
+shadow:x:318:
+clock:x:327:
+wpa_supplicant:x:994:
+systemd-oom:x:995:
+systemd-coredump:x:996:
+resolvconf:x:997:
+polkituser:x:998:
+nscd:x:999:
+nixbld:x:30000:nixbld1,nixbld10,nixbld11,nixbld12,nixbld13,nixbld14,nixbld15,nixbld16,nixbld17,nixbld18,nixbld19,nixbld2,nixbld20,nixbld21,nixbld22,nixbld23,nixbld24,nixbld25,nixbld26,nixbld27,nixbld28,nixbld29,nixbld3,nixbld30,nixbld31,nixbld32,nixbld4,nixbld5,nixbld6,nixbld7,nixbld8,nixbld9
+nogroup:x:65534:
+$ id user
+uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+$ ls -la /home
+total 12
+drwxr-xr-x  3 root root  4096 Dec  1 01:46 .
+drwxr-xr-x 18 root root  4096 Dec  1 01:46 ..
+drwx------  2 user users 4096 Dec  1 01:46 user
+$ find /home/user -group wheel
+$ system profile generations
+lrwxrwxrwx 1 root root   13 Dec  1 01:46 system -> system-1-link
+lrwxrwxrwx 1 root root   87 Dec  1 01:46 system-1-link -> /nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+lab rc=0
+===== machine nxb (user)
+UTC=2026-12-01T01:50:02Z whoami=user
+$ command -v hello
+exit=1
+$ nix-env -q
+exit=0
+lab rc=0

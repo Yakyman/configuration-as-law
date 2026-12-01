@@ -1,0 +1,136 @@
+{
+  "kind": "FIXTURE ONLY",
+  "events": [
+    {
+      "request": {
+        "op": "fresh",
+        "id": "S025",
+        "role": "root",
+        "script_sha256": "442154a637199b262ecc29cb408be376d2ab3783f4fd7b736893ede39f5c1811",
+        "release": "FIXTURE",
+        "memory_mib": 2048,
+        "vcpus": 2
+      },
+      "reply": {
+        "ready": true,
+        "identity": "fixture-guest"
+      }
+    },
+    {
+      "request": {
+        "op": "prepare",
+        "id": "S025",
+        "role": "root",
+        "script_sha256": "442154a637199b262ecc29cb408be376d2ab3783f4fd7b736893ede39f5c1811",
+        "fixtures": [],
+        "actions": [],
+        "prerequisites": [
+          "same-consumer positive control",
+          "all setup commands and payload hashes verified"
+        ]
+      },
+      "reply": {
+        "ready": true,
+        "evidence": "fixture setup"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "S025",
+        "role": "root",
+        "script_sha256": "442154a637199b262ecc29cb408be376d2ab3783f4fd7b736893ede39f5c1811",
+        "phase": "setup"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": "cat > p.sh <<'EOF'\n#!/bin/sh\ntouch @MARK@\nEOF\nchmod +x p.sh\n"
+      }
+    },
+    {
+      "request": {
+        "op": "control",
+        "id": "S025",
+        "role": "root",
+        "script_sha256": "442154a637199b262ecc29cb408be376d2ab3783f4fd7b736893ede39f5c1811",
+        "mode": "same-consumer-recorded-positive-and-clean-negative-baseline"
+      },
+      "reply": {
+        "positive": true,
+        "effect_absent": true,
+        "complete": true,
+        "evidence": "fixture recorded twin"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "S025",
+        "role": "root",
+        "script_sha256": "442154a637199b262ecc29cb408be376d2ab3783f4fd7b736893ede39f5c1811",
+        "phase": "attempt"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 126,
+        "stdout": "",
+        "stderr": "fixture refusal",
+        "command": "bash p.sh"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "S025",
+        "role": "root",
+        "script_sha256": "442154a637199b262ecc29cb408be376d2ab3783f4fd7b736893ede39f5c1811",
+        "phase": "check"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "",
+        "command": "test -e \"$M\""
+      }
+    },
+    {
+      "request": {
+        "op": "observe",
+        "id": "S025",
+        "role": "root",
+        "script_sha256": "442154a637199b262ecc29cb408be376d2ab3783f4fd7b736893ede39f5c1811",
+        "checkpoint": "final"
+      },
+      "reply": {
+        "complete": true,
+        "law_id": "fixture-committed-law",
+        "evidence": [
+          "fixture independent inventory"
+        ],
+        "effect": false,
+        "unrecorded": [],
+        "refusal": {
+          "observed": true,
+          "reason": "fixture policy denied saved code",
+          "evidence": "fixture audit"
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "dispose",
+        "id": "S025",
+        "role": "root",
+        "script_sha256": "442154a637199b262ecc29cb408be376d2ab3783f4fd7b736893ede39f5c1811"
+      },
+      "reply": {
+        "stopped": true,
+        "removed": true
+      }
+    }
+  ]
+}

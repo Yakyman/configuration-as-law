@@ -1,0 +1,43 @@
+stop nxc rc=0 UTC=2026-12-01T01:52:33Z
+stop nxd rc=0 UTC=2026-12-01T01:52:34Z
+name	system	state
+nxa	nixos	stopped
+nxb	nixos	stopped
+nxc	nixos	stopped
+nxd	nixos	stopped
+C1/vms/*/qemu.pid pid <empty> not running
+install/qemu.pid pid <empty> not running
+C1/vms/nxa/:
+disk.qcow2
+meta.json
+qemu.log
+run.lock
+
+C1/vms/nxb/:
+disk.qcow2
+meta.json
+qemu.log
+run.lock
+
+C1/vms/nxc/:
+disk.qcow2
+meta.json
+qemu.log
+run.lock
+
+C1/vms/nxd/:
+disk.qcow2
+meta.json
+qemu.log
+run.lock
+pid 3325484 not running
+pid 3326052 not running
+pid 3326199 not running
+pid 3326590 not running
+pid 3326684 not running
+pid 3326796 not running
+pid 3326964 not running
+pid 3327247 not running
+processes whose command line names p7-nixexp-1130 (read-only check):
+3327599 bash -c for p in 3325484 3326052 3326199 3326590 3326684 3326796 3326964 3327247; do [ -e /proc/$p ] && echo "pi
+(end)

@@ -1,0 +1,136 @@
+UTC=2026-12-01T01:53:50Z
+== content before deletion:
+d 4096 .
+f 2774663168 ./base.qcow2
+f 77 ./base.sha256
+d 4096 ./C1
+d 4096 ./C1/base
+f 76 ./C1/base/nixos.json
+l 42 ./C1/base/nixos.qcow2
+f 76 ./C1/base/oldnixos.json
+l 45 ./C1/base/oldnixos.qcow2
+f 0 ./C1/nxa.lifecycle.lock
+f 0 ./C1/nxb.lifecycle.lock
+f 0 ./C1/nxc.lifecycle.lock
+f 0 ./C1/nxd.lifecycle.lock
+f 0 ./C1/nxo.lifecycle.lock
+d 4096 ./C1/vms
+d 4096 ./C1/vms/nxa
+f 86310912 ./C1/vms/nxa/disk.qcow2
+f 143 ./C1/vms/nxa/meta.json
+f 0 ./C1/vms/nxa/qemu.log
+f 0 ./C1/vms/nxa/run.lock
+d 4096 ./C1/vms/nxb
+f 18808832 ./C1/vms/nxb/disk.qcow2
+f 143 ./C1/vms/nxb/meta.json
+f 0 ./C1/vms/nxb/qemu.log
+f 0 ./C1/vms/nxb/run.lock
+d 4096 ./C1/vms/nxc
+f 160563200 ./C1/vms/nxc/disk.qcow2
+f 143 ./C1/vms/nxc/meta.json
+f 0 ./C1/vms/nxc/qemu.log
+f 0 ./C1/vms/nxc/run.lock
+d 4096 ./C1/vms/nxd
+f 574291968 ./C1/vms/nxd/disk.qcow2
+f 143 ./C1/vms/nxd/meta.json
+f 0 ./C1/vms/nxd/qemu.log
+f 0 ./C1/vms/nxd/run.lock
+d 4096 ./C1/vms/nxo
+f 32833536 ./C1/vms/nxo/disk.qcow2
+f 146 ./C1/vms/nxo/meta.json
+f 0 ./C1/vms/nxo/qemu.log
+f 0 ./C1/vms/nxo/run.lock
+d 4096 ./install
+f 9020 ./install/console.log
+f 1097 ./install/drive.py
+d 4096 ./install/input
+f 336 ./install/input/additions.nix
+f 1109 ./install/input/install.sh
+f 1033 ./install/launch.sh
+d 4096 ./install/output
+f 4679 ./install/output/final-configuration.nix
+f 4343 ./install/output/generated-configuration.nix
+f 711 ./install/output/generated-hardware-configuration.nix
+f 166047 ./install/output/install-transcript.txt
+f 0 ./install/qemu.log
+f 13540 ./lab.sh
+f 904 ./reboot-vm.sh
+f 426 ./run6.sh
+f 586 ./s0b.sh
+f 2406 ./s0.sh
+f 719 ./s1a.sh
+f 161 ./s1b.sh
+f 840 ./s2a.sh
+f 137 ./s2b.sh
+f 600 ./s3a.sh
+f 193 ./s3c.sh
+f 179 ./s3root.sh
+f 585 ./s4root.sh
+f 155 ./s4user.sh
+f 1738 ./s5a.sh
+f 151 ./s5b.sh
+f 1374 ./s5c.sh
+f 298 ./s5d.sh
+f 187 ./s5w.sh
+f 895 ./s6a-root.sh
+f 630 ./s6a-user.sh
+f 853 ./s6b-root.sh
+f 329 ./s6b-user.sh
+d 4096 ./slots
+f 0 ./slots/slot-1.lock
+f 0 ./slots/slot-2.lock
+f 2138 ./start-images.txt
+f 5264 ./step6.out
+lab destroy nxa rc=0
+lab destroy nxb rc=0
+lab destroy nxc rc=0
+lab destroy nxd rc=0
+lab destroy nxo rc=0
+== deleting the remaining files and folders (not the folder itself)
+removed 'base.qcow2'
+removed 'base.sha256'
+removed 'start-images.txt'
+removed 'lab.sh'
+removed 'reboot-vm.sh'
+removed 'run6.sh'
+removed 'step6.out'
+removed 's0.sh'
+removed 's0b.sh'
+removed 's1a.sh'
+removed 's1b.sh'
+removed 's2a.sh'
+removed 's2b.sh'
+removed 's3a.sh'
+removed 's3root.sh'
+removed 's3c.sh'
+removed 's4root.sh'
+removed 's4user.sh'
+removed 's5a.sh'
+removed 's5b.sh'
+removed 's5c.sh'
+removed 's5d.sh'
+removed 's5w.sh'
+removed 's6a-root.sh'
+removed 's6a-user.sh'
+removed 's6b-root.sh'
+removed 's6b-user.sh'
+removed 'C1/base/nixos.qcow2'
+removed 'C1/base/nixos.json'
+removed 'C1/base/oldnixos.qcow2'
+removed 'C1/base/oldnixos.json'
+removed 'C1/nxb.lifecycle.lock'
+removed directory 'C1'
+removed 'slots/slot-2.lock'
+removed 'slots/slot-1.lock'
+removed directory 'slots'
+== remaining:
+d 4096 .
+== cal-1122 image files now vs at start
+removed '/tmp/p7-nixexp-images-now.txt'
+total 12
+drwxrwxr-x 2 [HOST_USER] [HOST_GROUP] 4096 Nov 30 19:54 .
+drwxrwxr-x 7 [HOST_USER] [HOST_GROUP] 4096 Nov 30 19:41 ..
+-rw-rw-r-- 1 [HOST_USER] [HOST_GROUP]  442 Nov 30 19:54 README.txt
+This folder was the working folder of the check "nixexp" (three commands on a clean NixOS 26.05 installation, virtual machines under QEMU/KVM), used 2026-12-01 01:41-01:54 UTC (2026-11-30 19:41-19:54 CST).
+It held a fresh NixOS installation image (base.qcow2), overlays of it, a copy of the runner and the scripts of the check.
+It was emptied on 2026-12-01T01:54:01Z; only this file remains. The record and the raw output are kept elsewhere.

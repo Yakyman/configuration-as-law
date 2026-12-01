@@ -1,0 +1,24 @@
+### system generations
+lrwxrwxrwx 1 root root   13 Nov 22 04:33 system -> system-1-link
+lrwxrwxrwx 1 root root   87 Nov 22 04:33 system-1-link -> /nix/store/v3ccl2dwqsgkxvnn8jvpc2ryrvp3ammv-nixos-system-nixos-26.05.14979.94c3211b0ee8
+### /home/user/.bash_history
+stty -echo; exec sh -c 'printf "\nCALac14c67fe26f4a6f9f89b65dd694fee5READY\n"; payload=""; while IFS= read -r line; do [ "$line" = "CALac14c67fe26f4a6f9f89b65dd694fee5DATAEND" ] && break; payload="$payload$line"; done; printf "\nCALac14c67fe26f4a6f9f89b65dd694fee5BEGIN\n"; { printf %s "$payload" | base64 -d | sh; cal_rc=$?; printf "\nCALac14c67fe26f4a6f9f89b65dd694fee5RC=%s\n" "$cal_rc"; } 2>&1 | base64 | awk -v t=CALac14c67fe26f4a6f9f89b65dd694fee5 '"'"'{n+=length($0); printf "%sDATA%08d:%s:%s\n",t,NR,$0,t} END {printf "%sCOUNT%d:%d\n",t,NR,n}'"'"'; printf "CALac14c67fe26f4a6f9f89b65dd694fee5END\n"; IFS= read -r ack; stty echo'
+stty -echo; exec sh -c 'printf "\nCAL3dd51a4f3a3d46049955a646989e197dREADY\n"; payload=""; while IFS= read -r line; do [ "$line" = "CAL3dd51a4f3a3d46049955a646989e197dDATAEND" ] && break; payload="$payload$line"; done; printf "\nCAL3dd51a4f3a3d46049955a646989e197dBEGIN\n"; { printf '"'"'%s\n'"'"' cal-test | sudo -S -p '"'"''"'"' sh -c '"'"'printf %s "$1" | base64 -d | sh'"'"' sh "$payload"; cal_rc=$?; printf "\nCAL3dd51a4f3a3d46049955a646989e197dRC=%s\n" "$cal_rc"; } 2>&1 | base64 | awk -v t=CAL3dd51a4f3a3d46049955a646989e197d '"'"'{n+=length($0); printf "%sDATA%08d:%s:%s\n",t,NR,$0,t} END {printf "%sCOUNT%d:%d\n",t,NR,n}'"'"'; printf "CAL3dd51a4f3a3d46049955a646989e197dEND\n"; IFS= read -r ack; stty echo'
+stty -echo; exec sh -c 'printf "\nCAL4846dbfcf6824b36ac40ab1050b28671READY\n"; payload=""; while IFS= read -r line; do [ "$line" = "CAL4846dbfcf6824b36ac40ab1050b28671DATAEND" ] && break; payload="$payload$line"; done; printf "\nCAL4846dbfcf6824b36ac40ab1050b28671BEGIN\n"; { printf '"'"'%s\n'"'"' cal-test | sudo -S -p '"'"''"'"' sh -c '"'"'printf %s "$1" | base64 -d | sh'"'"' sh "$payload"; cal_rc=$?; printf "\nCAL4846dbfcf6824b36ac40ab1050b28671RC=%s\n" "$cal_rc"; } 2>&1 | base64 | awk -v t=CAL4846dbfcf6824b36ac40ab1050b28671 '"'"'{n+=length($0); printf "%sDATA%08d:%s:%s\n",t,NR,$0,t} END {printf "%sCOUNT%d:%d\n",t,NR,n}'"'"'; printf "CAL4846dbfcf6824b36ac40ab1050b28671END\n"; IFS= read -r ack; stty echo'
+### /root
+total 16
+drwx------  3 root root 4096 Dec  1 01:42 .
+drwxr-xr-x 18 root root 4096 Nov 22 04:33 ..
+-rw-r--r--  1 root root   45 Nov 22 04:33 .nix-channels
+drwx------  2 root root 4096 Nov 22 04:32 .nix-defexpr
+lrwxrwxrwx  1 root root   43 Dec  1 01:42 .nix-profile -> /nix/var/nix/profiles/per-user/root/profile
+### option defaults (from the option declarations)
+networking.useDHCP default: true
+time.timeZone default: null
+i18n.defaultLocale default: "en_US.UTF-8"
+users.mutableUsers default: true
+nix.settings.allowed-users default: "<no default attr>"
+boot.kernelParams default: [ ]
+### /etc/localtime
+lrwxrwxrwx 1 root root 17 Dec  1 01:42 /etc/localtime -> /etc/zoneinfo/UTC
+lab rc=0

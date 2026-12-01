@@ -1,0 +1,4 @@
+$ journalctl -u nix-daemon --no-pager | tail -8
+Dec 01 01:52:16 nixos systemd[1]: Started Nix Daemon.
+Dec 01 01:52:16 nixos nix-daemon[2365]: error: while processing connection: user 'user' is not allowed to connect to the Nix daemon
+lab rc=0

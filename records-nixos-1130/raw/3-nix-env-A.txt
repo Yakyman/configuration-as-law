@@ -1,0 +1,80 @@
+== as user
+UTC=2026-12-01T01:48:41Z whoami=user id=uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+$ nix-env -iA nixos.hello
+exit=0
+(last lines)
+installing 'hello-2.12.3'
+this path will be fetched (73.6 KiB download, 273.1 KiB unpacked):
+  /nix/store/vmg6xkpgylls4kmzd2di3w4886c34bwp-hello-2.12.3
+copying path '/nix/store/vmg6xkpgylls4kmzd2di3w4886c34bwp-hello-2.12.3' from 'https://cache.nixos.org'...
+building '/nix/store/aml1pjbcd266qa8j17rx6k83q7gbayw2-user-environment.drv'...
+$ command -v hello
+/home/user/.nix-profile/bin/hello
+exit=0
+$ hello
+Hello, world!
+exit=0
+$ nix-env -q
+hello-2.12.3
+exit=0
+$ readlink -f ~/.nix-profile
+/nix/store/dyxgr343cvggch1hr2l6d2k04bmpqfby-user-environment
+$ ls -la ~/.nix-defexpr
+total 8
+drwxr-xr-x 2 user wheel 4096 Dec  1 01:46 .
+drwx------ 4 user users 4096 Dec  1 01:46 ..
+lrwxrwxrwx 1 user wheel   45 Dec  1 01:46 channels -> /home/user/.local/state/nix/profiles/channels
+lrwxrwxrwx 1 user wheel   44 Dec  1 01:46 channels_root -> /nix/var/nix/profiles/per-user/root/channels
+$ sha256sum of every file under /etc/nixos
+2f0b5e74e334af16ca90bb63f1f5ddbbe5013e67d08bbd6af72c12f8ec3ecef0  /etc/nixos/configuration.nix
+5704ee1c5ade712f6f7655fad84fb10deab5035d2f72f68fa05b7831eb796b9a  /etc/nixos/hardware-configuration.nix
+UTC=2026-12-01T01:48:42Z
+lab rc=0
+== as root
+UTC=2026-12-01T01:48:45Z whoami=root
+$ nixos-rebuild switch
+exit=0
+(last lines)
+building the system configuration...
+Checking switch inhibitors... done
+updating GRUB 2 menu...
+activating the configuration...
+setting up /etc...
+reloading user units for user...
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+the following new units were started: NetworkManager-dispatcher.service, sysinit-reactivation.target, systemd-tmpfiles-resetup.service
+Done. The new configuration is /nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+lab rc=0
+== as user
+UTC=2026-12-01T01:48:53Z whoami=user
+$ hello
+Hello, world!
+exit=0
+$ command -v hello
+/home/user/.nix-profile/bin/hello
+exit=0
+$ nix-env -q
+hello-2.12.3
+exit=0
+lab rc=0
+== reboot
+reboot nxa: qemu pid 3326684, UTC=2026-12-01T01:48:53Z
+guest: issuing systemctl reboot at 2026-12-01T01:48:56Z
+reboot command lab rc=0
+qemu 3326684 exited after 4s (guest reset), UTC=2026-12-01T01:49:00Z
+start rc=0 UTC=2026-12-01T01:49:14Z new pid 3326796
+boot id: d70bb084-f75d-4c69-b13f-73add3365fd7
+ 01:49:17  up   0:00,  2 users,  load average: 0.07, 0.02, 0.00
+== as user
+UTC=2026-12-01T01:49:20Z whoami=user
+$ hello
+Hello, world!
+exit=0
+$ command -v hello
+/home/user/.nix-profile/bin/hello
+exit=0
+$ nix-env -q
+hello-2.12.3
+exit=0
+lab rc=0

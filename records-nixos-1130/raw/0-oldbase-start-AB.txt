@@ -1,0 +1,10 @@
+2026-12-01T01:42:03Z
+2026-12-01T01:42:22Z
+name	system	state
+nxa	nixos	running
+nxb	nixos	running
+3325484
+qemu-img: Could not open 'C1/vms/nxa/disk.qcow2': Failed to get shared "write" lock
+Is another process using the image [C1/vms/nxa/disk.qcow2]?
+    PID COMMAND
+3325484 qemu-system-x86_64 -enable-kvm -m 4096 -smp 2 -cpu host -display none -no-reboot -drive file=[HOST_HOME]/VMs/p7-nixexp-1130/C1/vms/nxa/disk.qcow2,format=qcow2,if=virtio -serial unix:[HOST_HOME]/VMs/p7-nixexp-1130/C1/vms/nxa/serial.sock,server=on,wait=off -qmp unix:[HOST_HOME]/VMs/p7-nixex

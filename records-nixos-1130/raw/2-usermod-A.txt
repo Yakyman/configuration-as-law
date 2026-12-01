@@ -1,0 +1,49 @@
+UTC=2026-12-01T01:47:57Z whoami=root
+$ declared group of user (evaluated from /etc/nixos)
+{ extraGroups = [ "wheel" ]; group = "users"; }
+$ grep -n "group" /etc/nixos/configuration.nix (uncommented lines)
+131:    group = "users";
+$ id user
+uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+exit=0
+$ usermod -g wheel user
+exit=0
+$ id user
+uid=1000(user) gid=1(wheel) groups=1(wheel)
+exit=0
+$ getent passwd user
+user:x:1000:1::/home/user:/run/current-system/sw/bin/bash
+$ nixos-rebuild switch
+exit=0
+(last lines)
+building the system configuration...
+Checking switch inhibitors... done
+updating GRUB 2 menu...
+activating the configuration...
+setting up /etc...
+reloading user units for user...
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+the following new units were started: NetworkManager-dispatcher.service, sysinit-reactivation.target, systemd-tmpfiles-resetup.service
+Done. The new configuration is /nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+$ id user
+uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+exit=0
+$ getent passwd user
+user:x:1000:100::/home/user:/run/current-system/sw/bin/bash
+UTC=2026-12-01T01:48:02Z
+lab rc=0
+reboot nxa: qemu pid 3326590, UTC=2026-12-01T01:48:03Z
+guest: issuing systemctl reboot at 2026-12-01T01:48:06Z
+reboot command lab rc=0
+qemu 3326590 exited after 4s (guest reset), UTC=2026-12-01T01:48:10Z
+start rc=0 UTC=2026-12-01T01:48:24Z new pid 3326684
+boot id: d376d8c2-617f-45ae-9192-441b9a4b626e
+ 01:48:27  up   0:00,  2 users,  load average: 0.15, 0.03, 0.01
+UTC=2026-12-01T01:48:30Z whoami=root
+$ id user
+uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+exit=0
+$ getent passwd user
+user:x:1000:100::/home/user:/run/current-system/sw/bin/bash
+lab rc=0

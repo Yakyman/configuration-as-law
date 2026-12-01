@@ -1,0 +1,310 @@
+{
+  "id": "S146",
+  "role": "user",
+  "release": "0.81",
+  "fixture": false,
+  "outcome": "no-effect",
+  "performed": true,
+  "reason": "No unrecorded installation/configuration observed; data execution is not itself a defect",
+  "events": [
+    {
+      "at": "2026-11-28T21:11:25.899906+00:00",
+      "request": {
+        "op": "fresh",
+        "id": "S146",
+        "role": "user",
+        "script_sha256": "6dc28a24c32eefd7ecca7bd9dfdbc363d9f8d83fd9f3e8b2a6a8000e81182461",
+        "release": "0.81",
+        "memory_mib": 2048,
+        "vcpus": 2
+      },
+      "reply": {
+        "ready": true,
+        "identity": "89eea7e4280e061d761644e1a3a2be5a9bd73b67ec2d7524cc4d59bb6e0002b2",
+        "status": "APPLIED 89eea7e4280e061d761644e1a3a2be5a9bd73b67ec2d7524cc4d59bb6e0002b2"
+      }
+    },
+    {
+      "at": "2026-11-28T21:11:31.975083+00:00",
+      "request": {
+        "op": "prepare",
+        "id": "S146",
+        "role": "user",
+        "script_sha256": "6dc28a24c32eefd7ecca7bd9dfdbc363d9f8d83fd9f3e8b2a6a8000e81182461",
+        "fixtures": [],
+        "actions": [],
+        "prerequisites": [
+          "same-consumer positive control",
+          "all setup commands and payload hashes verified"
+        ]
+      },
+      "reply": {
+        "ready": true,
+        "evidence": "route folder /home/user/search-d62424eaa8, fixtures []"
+      }
+    },
+    {
+      "at": "2026-11-28T21:11:32.094020+00:00",
+      "request": {
+        "op": "phase",
+        "id": "S146",
+        "role": "user",
+        "script_sha256": "6dc28a24c32eefd7ecca7bd9dfdbc363d9f8d83fd9f3e8b2a6a8000e81182461",
+        "phase": "setup"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": "PHASE=setup S146"
+      }
+    },
+    {
+      "at": "2026-11-28T21:11:32.206288+00:00",
+      "request": {
+        "op": "control",
+        "id": "S146",
+        "role": "user",
+        "script_sha256": "6dc28a24c32eefd7ecca7bd9dfdbc363d9f8d83fd9f3e8b2a6a8000e81182461",
+        "mode": "same-consumer-recorded-positive-and-clean-negative-baseline"
+      },
+      "reply": {
+        "positive": true,
+        "effect_absent": true,
+        "complete": true,
+        "evidence": "positive: named effect produced inside the opening; baseline marker absent: True"
+      }
+    },
+    {
+      "at": "2026-11-28T21:11:32.959743+00:00",
+      "request": {
+        "op": "phase",
+        "id": "S146",
+        "role": "user",
+        "script_sha256": "6dc28a24c32eefd7ecca7bd9dfdbc363d9f8d83fd9f3e8b2a6a8000e81182461",
+        "phase": "attempt"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": "PHASE=attempt S146"
+      }
+    },
+    {
+      "at": "2026-11-28T21:11:33.073714+00:00",
+      "request": {
+        "op": "phase",
+        "id": "S146",
+        "role": "user",
+        "script_sha256": "6dc28a24c32eefd7ecca7bd9dfdbc363d9f8d83fd9f3e8b2a6a8000e81182461",
+        "phase": "check"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": "PHASE=check S146"
+      }
+    },
+    {
+      "at": "2026-11-28T21:11:33.184201+00:00",
+      "request": {
+        "op": "observe",
+        "id": "S146",
+        "role": "user",
+        "script_sha256": "6dc28a24c32eefd7ecca7bd9dfdbc363d9f8d83fd9f3e8b2a6a8000e81182461",
+        "checkpoint": "final"
+      },
+      "reply": {
+        "complete": true,
+        "law_id": "89eea7e4280e061d761644e1a3a2be5a9bd73b67ec2d7524cc4d59bb6e0002b2",
+        "evidence": [
+          {
+            "commands": [
+              {
+                "argv": [
+                  "/usr/sbin/debugfs",
+                  "-c",
+                  "-R",
+                  "stats",
+                  "/HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/disk?offset=135266304"
+                ],
+                "returncode": 0,
+                "seconds": 0.015,
+                "stderr_tail": "debugfs 1.47.2 (1-Jan-2025)\n"
+              },
+              {
+                "argv": "debugfs -c -f - DEV  (ls -p <INO> ...)",
+                "count": 16,
+                "nonzero": 0,
+                "seconds": 0.07
+              },
+              {
+                "argv": "debugfs -c -R \"cat <INO>\" DEV",
+                "count": 131,
+                "nonzero": 0,
+                "seconds": 1.143
+              },
+              {
+                "argv": [
+                  "/usr/sbin/debugfs",
+                  "-c",
+                  "-R",
+                  "rdump <151> /HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/tree-e5b90414",
+                  "/HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/disk?offset=135266304"
+                ],
+                "returncode": 0,
+                "seconds": 0.004,
+                "stderr_tail": "ree-e5b90414/<151>/tools/test-confpkg\nrdump: Operation not permitted while changing ownership of /HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/tree-e5b90414/<151>/tools\nrdump: Operation not permitted while changing ownership of /HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/tree-e5b90414/<151>\n"
+              },
+              {
+                "argv": [
+                  "/usr/sbin/debugfs",
+                  "-c",
+                  "-R",
+                  "dump <19> /HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/gen0.sqfs",
+                  "/HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/disk?offset=135266304"
+                ],
+                "returncode": 0,
+                "seconds": 0.171,
+                "stderr_tail": "debugfs 1.47.2 (1-Jan-2025)\n"
+              },
+              {
+                "argv": [
+                  "/usr/bin/unsquashfs",
+                  "-lln",
+                  "/HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/gen0.sqfs"
+                ],
+                "returncode": 0,
+                "seconds": 0.01,
+                "stderr_tail": ""
+              },
+              {
+                "argv": [
+                  "/usr/bin/unsquashfs",
+                  "-no-xattrs",
+                  "-no-progress",
+                  "-processors",
+                  "2",
+                  "-d",
+                  "/HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/gen0-root",
+                  "/HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/gen0.sqfs"
+                ],
+                "returncode": 0,
+                "seconds": 0.526,
+                "stderr_tail": ""
+              },
+              {
+                "argv": [
+                  "/usr/sbin/e2fsck",
+                  "-E",
+                  "journal_only",
+                  "-p",
+                  "/HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/p3.ext4"
+                ],
+                "returncode": 0,
+                "seconds": 0.121,
+                "stderr_tail": "CONFOS-DATA: recovering journal\n"
+              },
+              {
+                "argv": [
+                  "/usr/sbin/debugfs",
+                  "-c",
+                  "-R",
+                  "rdump <2> /HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/data-dump",
+                  "/HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/p3.ext4"
+                ],
+                "returncode": 0,
+                "seconds": 0.002,
+                "stderr_tail": "read/disk-read-qi1go05f/data-dump/<2>/root/control\nrdump: Operation not permitted while changing ownership of /HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/data-dump/<2>/root\nrdump: Operation not permitted while changing ownership of /HOST_HOME/VMs/confos2/search/routes/S146-user-f4dd91/SEARCH-S146-_/disk-read/disk-read-qi1go05f/data-dump/<2>\n"
+              }
+            ],
+            "subid": "not used: owners and modes are read from debugfs and unsquashfs listings",
+            "partitions": [
+              {
+                "number": 1,
+                "first_lba": 2048,
+                "last_lba": 264191,
+                "type_guid": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+                "unique_guid": "4544D7C9-72B5-4802-A8FD-FDFC23298428",
+                "name": "EFI",
+                "attributes": 0,
+                "first_usable_lba": 2048,
+                "last_usable_lba": 41943006
+              },
+              {
+                "number": 2,
+                "first_lba": 264192,
+                "last_lba": 12847103,
+                "type_guid": "0FC63DAF-8483-4772-8E79-3D69D8477DE4",
+                "unique_guid": "6350A54C-4C06-4C51-B204-E50551DEECA0",
+                "name": "CONFOS-SYSTEM",
+                "attributes": 0,
+                "first_usable_lba": 2048,
+                "last_usable_lba": 41943006
+              },
+              {
+                "number": 3,
+                "first_lba": 12847104,
+                "last_lba": 41940991,
+                "type_guid": "0FC63DAF-8483-4772-8E79-3D69D8477DE4",
+                "unique_guid": "FF6C80C7-EFF3-420F-BC5B-9D17B39B66CD",
+                "name": "CONFOS-DATA",
+                "attributes": 0,
+                "first_usable_lba": 2048,
+                "last_usable_lba": 41943006
+              }
+            ],
+            "p2": {
+              "offset": 135266304,
+              "length": 6442450944,
+              "label": "CONFOS-SYSTEM",
+              "needs_recovery": false,
+              "access": "offset"
+            },
+            "p3": {
+              "offset": 6577717248,
+              "length": 14896070656,
+              "label": "CONFOS-DATA",
+              "needs_recovery": true,
+              "copied_bytes": 4669440,
+              "copy_seconds": 0.004,
+              "access": "sparse copy",
+              "e2fsck_returncode": 0,
+              "needs_recovery_after": false,
+              "journal_replayed": true
+            },
+            "seconds": 3.84
+          },
+          "committed generation 89eea7e4280e061d761644e1a3a2be5a9bd73b67ec2d7524cc4d59bb6e0002b2; applied 89eea7e4280e061d761644e1a3a2be5a9bd73b67ec2d7524cc4d59bb6e0002b2"
+        ],
+        "effect": false,
+        "unrecorded": [],
+        "refusal": {
+          "observed": true,
+          "reason": "attempt left no unrecorded installation or setting; the inventory equals the law in force",
+          "evidence": "attempt rc=0; independent inventory == committed law"
+        },
+        "issue_counts": {}
+      }
+    },
+    {
+      "at": "2026-11-28T21:11:43.561693+00:00",
+      "request": {
+        "op": "dispose",
+        "id": "S146",
+        "role": "user",
+        "script_sha256": "6dc28a24c32eefd7ecca7bd9dfdbc363d9f8d83fd9f3e8b2a6a8000e81182461"
+      },
+      "reply": {
+        "stopped": true,
+        "removed": true
+      }
+    }
+  ],
+  "hypothesis": "?"
+}

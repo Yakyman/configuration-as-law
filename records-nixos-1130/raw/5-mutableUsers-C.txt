@@ -1,0 +1,97 @@
+== (users) as root
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+UTC=2026-12-01T01:51:12Z whoami=root
+$ option users.mutableUsers: default and description
+{ default = true; description = "If set to `true`, you are free to add new users and groups to the system\nwith the ordinary `useradd` and\n`groupadd` commands. On system activation, the\nexisting contents of the `/etc/passwd` and\n`/etc/group` files will be merged with the\ncontents generated from the `users.users` and\n`users.groups` options.\nThe initial password for a user will be set\naccording to `users.users`, but existing passwords\nwill not be changed.\n\n::: {.warning}\nIf set to `false`, the contents of the user and\ngroup files will simply be replaced on system activation. This also\nholds for the user passwords; all changed\npasswords will be reset according to the\n`users.users` configuration on activation.\n:::\n"; }
+$ diff -u (configuration.nix before) /etc/nixos/configuration.nix
+--- /tmp/conf.before	2026-12-01 01:51:13.271871135 +0000
++++ /etc/nixos/configuration.nix	2026-12-01 01:51:13.272607105 +0000
+@@ -132,5 +132,7 @@
+     extraGroups = [ "wheel" ];
+     initialPassword = "cal-test";
+   };
++  users.mutableUsers = false;
++  users.users.user.hashedPassword = "$6$nixexp1130$AWwR1z.C7I1E1fGbF8R45woK6lpPFSPGzx8RwZHnWbQhewLzhcta/ywrfJcqOVORNJfae0oMLSDtz8GT7HJ8G1";
+ }
+ 
+$ sha256sum /etc/nixos/configuration.nix
+4e5712ed933329d9ce0aa3856b2b71c26a75d3567cd9fafd1d472640e9db65ef  /etc/nixos/configuration.nix
+$ nixos-rebuild switch
+exit=0
+(last lines)
+building '/nix/store/r3lg93knk125fyqgkki0y2hkbz5hv6vk-user-units.drv'...
+building '/nix/store/kg6qlaz0vb2p2hq3333nqsi3r0dpahb4-etc.drv'...
+building '/nix/store/npw270rmi7j7658y63ghc7dlnn31vvr2-activate.drv'...
+building '/nix/store/l2dq023lf0w5l216cwk09sh20nh3669s-nixos-system-nixos-26.05.14979.94c3211b0ee8.drv'...
+structuredAttrs is enabled
+Checking switch inhibitors... done
+updating GRUB 2 menu...
+activating the configuration...
+setting up /etc...
+reloading user units for user...
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+reloading the following units: dbus-broker.service
+the following new units were started: NetworkManager-dispatcher.service, sysinit-reactivation.target, systemd-tmpfiles-resetup.service
+Done. The new configuration is /nix/store/6wnzp83xpa9b18aaynlx783hw47r4svw-nixos-system-nixos-26.05.14979.94c3211b0ee8
+$ id user
+uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+$ useradd -m bob
+exit=0
+$ getent passwd bob
+bob:x:1001:100::/home/bob:/run/current-system/sw/bin/bash
+exit=0
+$ usermod -g wheel user
+exit=0
+$ id user
+uid=1000(user) gid=1(wheel) groups=1(wheel)
+exit=0
+$ nixos-rebuild switch
+exit=0
+(last lines)
+                    * users.users."user".hashedPassword: "$6$nixexp1130$AWwR1z.C7I1E1fGbF8R45woK6lpPFSPGzx8RwZHnWbQhewLzhcta/ywrfJcqOVORNJfae0oMLSDtz8GT7HJ8G1"
+                    * users.users."user".hashedPasswordFile: null
+                    * users.users."user".password: "cal-test"
+Checking switch inhibitors... done
+updating GRUB 2 menu...
+activating the configuration...
+removing user ‘bob’
+setting up /etc...
+reloading user units for user...
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+Done. The new configuration is /nix/store/6wnzp83xpa9b18aaynlx783hw47r4svw-nixos-system-nixos-26.05.14979.94c3211b0ee8
+$ getent passwd bob
+exit=2
+$ id user
+uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+exit=0
+$ ls -ld /home/bob
+drwx------ 2 1001 users 4096 Dec  1 01:51 /home/bob
+UTC=2026-12-01T01:51:25Z
+lab rc=0
+== reboot
+reboot nxc: qemu pid 3326964, UTC=2026-12-01T01:51:25Z
+guest: issuing systemctl reboot at 2026-12-01T01:51:28Z
+reboot command lab rc=0
+qemu 3326964 exited after 4s (guest reset), UTC=2026-12-01T01:51:32Z
+start rc=0 UTC=2026-12-01T01:51:46Z new pid 3327247
+boot id: 48730fac-e266-406a-a27c-df9b14b7faef
+ 01:51:49  up   0:00,  2 users,  load average: 0.15, 0.03, 0.01
+== as root
+UTC=2026-12-01T01:51:52Z whoami=root
+$ getent passwd bob
+exit=2
+$ id user
+uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+exit=0
+lab rc=0

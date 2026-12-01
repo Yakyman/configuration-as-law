@@ -1,0 +1,33 @@
+$ head -20 /tmp/rb5a.log (rebuild 1 of step 5, its first lines)
+building the system configuration...
+evaluation warning: The user 'user' has multiple of the options
+                    `initialHashedPassword`, `hashedPassword`, `initialPassword`, `password`
+                    & `hashedPasswordFile` set to a non-null value.
+
+                    If multiple of these password options are set at the same time then a
+                    specific order of precedence is followed, which can lead to surprising
+                    results. The order of precedence differs depending on whether the
+                    {option}`users.mutableUsers` option is set.
+
+                    If the option {option}`users.mutableUsers` is
+                    `false`, then the order of precedence is as shown
+                    below, where values on the left are overridden by values on the right:
+                    {option}`initialHashedPassword` -> {option}`hashedPassword` -> {option}`initialPassword` -> {option}`password` -> {option}`hashedPasswordFile`
+
+                    The values of these options are:
+                    * users.users."user".hashedPassword: "$6$nixexp1130$AWwR1z.C7I1E1fGbF8R45woK6lpPFSPGzx8RwZHnWbQhewLzhcta/ywrfJcqOVORNJfae0oMLSDtz8GT7HJ8G1"
+                    * users.users."user".hashedPasswordFile: null
+                    * users.users."user".password: "cal-test"
+these 17 derivations will be built:
+$ grep -n -B2 -A8 warning /tmp/rb5b.log
+1-building the system configuration...
+2:evaluation warning: The user 'user' has multiple of the options
+3-                    `initialHashedPassword`, `hashedPassword`, `initialPassword`, `password`
+4-                    & `hashedPasswordFile` set to a non-null value.
+5-
+6-                    If multiple of these password options are set at the same time then a
+7-                    specific order of precedence is followed, which can lead to surprising
+8-                    results. The order of precedence differs depending on whether the
+9-                    {option}`users.mutableUsers` option is set.
+10-
+lab rc=0

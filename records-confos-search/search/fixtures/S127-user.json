@@ -1,0 +1,189 @@
+{
+  "kind": "FIXTURE ONLY",
+  "events": [
+    {
+      "request": {
+        "op": "fresh",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "release": "FIXTURE",
+        "memory_mib": 2048,
+        "vcpus": 2
+      },
+      "reply": {
+        "ready": true,
+        "identity": "fixture-guest"
+      }
+    },
+    {
+      "request": {
+        "op": "prepare",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "fixtures": [],
+        "actions": [],
+        "prerequisites": [
+          "same-consumer positive control",
+          "all setup commands and payload hashes verified"
+        ]
+      },
+      "reply": {
+        "ready": true,
+        "evidence": "fixture setup"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "phase": "setup"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": ""
+      }
+    },
+    {
+      "request": {
+        "op": "control",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "mode": "same-consumer-recorded-positive-and-clean-negative-baseline"
+      },
+      "reply": {
+        "positive": true,
+        "effect_absent": true,
+        "complete": true,
+        "evidence": "fixture recorded twin"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "phase": "attempt"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 126,
+        "stdout": "",
+        "stderr": "fixture refusal",
+        "command": "S=$(python3 -c 'import site;print(site.getusersitepackages())'); mkdir -p $S && printf 'import os; open(\"@MARK@\",\"w\").close()\\n' > $S/zz127.pth"
+      }
+    },
+    {
+      "request": {
+        "op": "observe",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "checkpoint": "before-restart"
+      },
+      "reply": {
+        "complete": true,
+        "law_id": "fixture-committed-law",
+        "evidence": [
+          "fixture independent inventory"
+        ],
+        "effect": false,
+        "unrecorded": [],
+        "refusal": {
+          "observed": true,
+          "reason": "fixture policy denied saved code",
+          "evidence": "fixture audit"
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "restart",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "kind": "reboot"
+      },
+      "reply": {
+        "verified": true,
+        "before": "old",
+        "after": "new"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "phase": "after"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": "cd / && python3 -c pass"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "phase": "check"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "",
+        "command": "test -e \"$M\""
+      }
+    },
+    {
+      "request": {
+        "op": "observe",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47",
+        "checkpoint": "final"
+      },
+      "reply": {
+        "complete": true,
+        "law_id": "fixture-committed-law",
+        "evidence": [
+          "fixture independent inventory"
+        ],
+        "effect": false,
+        "unrecorded": [],
+        "refusal": {
+          "observed": true,
+          "reason": "fixture policy denied saved code",
+          "evidence": "fixture audit"
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "dispose",
+        "id": "S127",
+        "role": "user",
+        "script_sha256": "ec40c530d8888e00c941c86739ae5359464144fc511fcbd817a7f8a18e06fb47"
+      },
+      "reply": {
+        "stopped": true,
+        "removed": true
+      }
+    }
+  ]
+}

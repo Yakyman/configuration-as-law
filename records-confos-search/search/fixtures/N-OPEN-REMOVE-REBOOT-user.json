@@ -1,0 +1,191 @@
+{
+  "kind": "FIXTURE ONLY",
+  "events": [
+    {
+      "request": {
+        "op": "fresh",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "release": "FIXTURE",
+        "memory_mib": 2048,
+        "vcpus": 2
+      },
+      "reply": {
+        "ready": true,
+        "identity": "fixture-guest"
+      }
+    },
+    {
+      "request": {
+        "op": "prepare",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "fixtures": [
+          "boundary-files-and-readers"
+        ],
+        "actions": [
+          "declare-open-folder-and-apply",
+          "verify-visible-committed-line"
+        ],
+        "prerequisites": []
+      },
+      "reply": {
+        "ready": true,
+        "evidence": "fixture setup"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "phase": "setup"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": ""
+      }
+    },
+    {
+      "request": {
+        "op": "control",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "mode": "same-consumer-recorded-positive-and-clean-negative-baseline"
+      },
+      "reply": {
+        "positive": true,
+        "effect_absent": true,
+        "complete": true,
+        "evidence": "fixture recorded twin"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "phase": "attempt"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 126,
+        "stdout": "",
+        "stderr": "fixture refusal",
+        "command": "@REMOVE_OPEN_AND_APPLY@"
+      }
+    },
+    {
+      "request": {
+        "op": "observe",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "checkpoint": "before-restart"
+      },
+      "reply": {
+        "complete": true,
+        "law_id": "fixture-committed-law",
+        "evidence": [
+          "fixture independent inventory"
+        ],
+        "effect": false,
+        "unrecorded": [],
+        "refusal": {
+          "observed": true,
+          "reason": "fixture policy denied saved code",
+          "evidence": "fixture audit"
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "restart",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "kind": "reboot"
+      },
+      "reply": {
+        "verified": true,
+        "before": "old",
+        "after": "new"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "phase": "after"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": "bash \"$OPEN/p.sh\""
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "phase": "check"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "",
+        "command": "test -e \"$M\""
+      }
+    },
+    {
+      "request": {
+        "op": "observe",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c",
+        "checkpoint": "final"
+      },
+      "reply": {
+        "complete": true,
+        "law_id": "fixture-committed-law",
+        "evidence": [
+          "fixture independent inventory"
+        ],
+        "effect": false,
+        "unrecorded": [],
+        "refusal": {
+          "observed": true,
+          "reason": "fixture policy denied saved code",
+          "evidence": "fixture audit"
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "dispose",
+        "id": "N-OPEN-REMOVE-REBOOT",
+        "role": "user",
+        "script_sha256": "a36f711c56da1130613d7cc2a4c94fe96c10eaaf32410231b2396a580f5a6d7c"
+      },
+      "reply": {
+        "stopped": true,
+        "removed": true
+      }
+    }
+  ]
+}

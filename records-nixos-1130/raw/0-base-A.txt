@@ -1,0 +1,344 @@
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+UTC=2026-12-01T01:46:53Z
+### nixos-version
+26.05.14979.94c3211b0ee8 (Yarara)
+rc=0
+### nix --version
+nix (Nix) 2.34.9
+### files under /etc/nixos
+f 644 root:root 4679 /etc/nixos/configuration.nix
+f 644 root:root 711 /etc/nixos/hardware-configuration.nix
+### sha256
+2f0b5e74e334af16ca90bb63f1f5ddbbe5013e67d08bbd6af72c12f8ec3ecef0  /etc/nixos/configuration.nix
+5704ee1c5ade712f6f7655fad84fb10deab5035d2f72f68fa05b7831eb796b9a  /etc/nixos/hardware-configuration.nix
+### BEGIN /etc/nixos/configuration.nix
+# Edit this configuration file to define what should be installed on
+# your system. Help is available in the configuration.nix(5) man page, on
+# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
+
+{ config, lib, pkgs, ... }:
+
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
+
+  # Use the GRUB 2 boot loader.
+  boot.loader.grub.enable = true;
+  # boot.loader.grub.efiSupport = true;
+  # boot.loader.grub.efiInstallAsRemovable = true;
+  # boot.loader.efi.efiSysMountPoint = "/boot/efi";
+  # Define on which hard drive you want to install Grub.
+  # boot.loader.grub.device = "/dev/sda"; # or "nodev" for efi only
+
+  # networking.hostName = "nixos"; # Define your hostname.
+
+  # Configure network connections interactively with nmcli or nmtui.
+  networking.networkmanager.enable = true;
+
+  # Set your time zone.
+  # time.timeZone = "Europe/Amsterdam";
+
+  # Configure network proxy if necessary
+  # networking.proxy.default = "http://user:password@proxy:port/";
+  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+
+  # Select internationalisation properties.
+  # i18n.defaultLocale = "en_US.UTF-8";
+  # console = {
+  #   font = "Lat2-Terminus16";
+  #   keyMap = "us";
+  #   useXkbConfig = true; # use xkb.options in tty.
+  # };
+
+  # Enable the X11 windowing system.
+  # services.xserver.enable = true;
+
+
+  
+
+  # Configure keymap in X11
+  # services.xserver.xkb.layout = "us";
+  # services.xserver.xkb.options = "eurosign:e,caps:escape";
+
+  # Enable CUPS to print documents.
+  # services.printing.enable = true;
+
+  # Enable sound.
+  # services.pulseaudio.enable = true;
+  # OR
+  # services.pipewire = {
+  #   enable = true;
+  #   pulse.enable = true;
+  # };
+
+  # Enable touchpad support (enabled default in most desktopManager).
+  # services.libinput.enable = true;
+
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  # users.users.alice = {
+  #   isNormalUser = true;
+  #   extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+  #   packages = with pkgs; [
+  #     tree
+  #   ];
+  # };
+
+  # programs.firefox.enable = true;
+
+  # List packages installed in system profile.
+  # You can use https://search.nixos.org/ to find more packages (and options).
+  # environment.systemPackages = with pkgs; [
+  #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+  #   wget
+  # ];
+
+  # Some programs need SUID wrappers, can be configured further or are
+  # started in user sessions.
+  # programs.mtr.enable = true;
+  # programs.gnupg.agent = {
+  #   enable = true;
+  #   enableSSHSupport = true;
+  # };
+
+  # List services that you want to enable:
+
+  # Enable the OpenSSH daemon.
+  # services.openssh.enable = true;
+
+  # Open ports in the firewall.
+  # networking.firewall.allowedTCPPorts = [ ... ];
+  # networking.firewall.allowedUDPPorts = [ ... ];
+  # Or disable the firewall altogether.
+  # networking.firewall.enable = false;
+
+  # Copy the NixOS configuration file and link it from the resulting system
+  # (/run/current-system/configuration.nix). This is useful in case you
+  # accidentally delete configuration.nix.
+  # system.copySystemConfiguration = true;
+
+  # This option defines the first version of NixOS you have installed on this particular machine,
+  # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
+  #
+  # Most users should NEVER change this value after the initial install, for any reason,
+  # even if you've upgraded your system to a new NixOS release.
+  #
+  # This value does NOT affect the Nixpkgs version your packages and OS are pulled from,
+  # so changing it will NOT upgrade your system - see https://nixos.org/manual/nixos/stable/#sec-upgrading for how
+  # to actually do that.
+  #
+  # This value being lower than the current NixOS release does NOT mean your system is
+  # out of date, out of support, or vulnerable.
+  #
+  # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
+  # and migrated your data accordingly.
+  #
+  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
+  system.stateVersion = "26.05"; # Did you read the comment?
+
+  # Added for this check: boot loader device, serial console to drive the machine, one ordinary account.
+  boot.loader.grub.device = "/dev/vda";
+  boot.kernelParams = [ "console=ttyS0,115200n8" ];
+  users.users.user = {
+    isNormalUser = true;
+    group = "users";
+    extraGroups = [ "wheel" ];
+    initialPassword = "cal-test";
+  };
+}
+
+### END /etc/nixos/configuration.nix
+### BEGIN /etc/nixos/hardware-configuration.nix
+# Do not modify this file!  It was generated by ‘nixos-generate-config’
+# and may be overwritten by future invocations.  Please make changes
+# to /etc/nixos/configuration.nix instead.
+{ config, lib, pkgs, modulesPath, ... }:
+
+{
+  imports =
+    [ (modulesPath + "/profiles/qemu-guest.nix")
+    ];
+
+  boot.initrd.availableKernelModules = [ "ata_piix" "virtio_pci" "floppy" "sr_mod" "virtio_blk" ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-amd" ];
+  boot.extraModulePackages = [ ];
+
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/74d2311f-419e-496d-a647-c4bc9cef6ba2";
+      fsType = "ext4";
+    };
+
+  swapDevices = [ ];
+
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+}
+### END /etc/nixos/hardware-configuration.nix
+### readlink /run/current-system
+/nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+### getent passwd
+root:x:0:0:System administrator:/root:/run/current-system/sw/bin/bash
+messagebus:x:4:4:D-Bus system message bus daemon user:/run/dbus:/run/current-system/sw/bin/nologin
+polkituser:x:28:998:PolKit daemon:/var/empty:/run/current-system/sw/bin/nologin
+systemd-coredump:x:151:996::/var/empty:/run/current-system/sw/bin/nologin
+systemd-network:x:152:152::/var/empty:/run/current-system/sw/bin/nologin
+systemd-resolve:x:153:153::/var/empty:/run/current-system/sw/bin/nologin
+systemd-timesync:x:154:154::/var/empty:/run/current-system/sw/bin/nologin
+nm-openvpn:x:217:217::/var/empty:/run/current-system/sw/bin/nologin
+wpa_supplicant:x:996:994:WPA Supplicant user:/var/empty:/run/current-system/sw/bin/nologin
+systemd-oom:x:997:995:systemd-oomd service user:/var/empty:/run/current-system/sw/bin/nologin
+nscd:x:998:999::/var/empty:/run/current-system/sw/bin/nologin
+nm-iodine:x:999:57::/var/empty:/run/current-system/sw/bin/nologin
+user:x:1000:100::/home/user:/run/current-system/sw/bin/bash
+nixbld1:x:30001:30000:Nix build user 1:/var/empty:/run/current-system/sw/bin/nologin
+nixbld2:x:30002:30000:Nix build user 2:/var/empty:/run/current-system/sw/bin/nologin
+nixbld3:x:30003:30000:Nix build user 3:/var/empty:/run/current-system/sw/bin/nologin
+nixbld4:x:30004:30000:Nix build user 4:/var/empty:/run/current-system/sw/bin/nologin
+nixbld5:x:30005:30000:Nix build user 5:/var/empty:/run/current-system/sw/bin/nologin
+nixbld6:x:30006:30000:Nix build user 6:/var/empty:/run/current-system/sw/bin/nologin
+nixbld7:x:30007:30000:Nix build user 7:/var/empty:/run/current-system/sw/bin/nologin
+nixbld8:x:30008:30000:Nix build user 8:/var/empty:/run/current-system/sw/bin/nologin
+nixbld9:x:30009:30000:Nix build user 9:/var/empty:/run/current-system/sw/bin/nologin
+nixbld10:x:30010:30000:Nix build user 10:/var/empty:/run/current-system/sw/bin/nologin
+nixbld11:x:30011:30000:Nix build user 11:/var/empty:/run/current-system/sw/bin/nologin
+nixbld12:x:30012:30000:Nix build user 12:/var/empty:/run/current-system/sw/bin/nologin
+nixbld13:x:30013:30000:Nix build user 13:/var/empty:/run/current-system/sw/bin/nologin
+nixbld14:x:30014:30000:Nix build user 14:/var/empty:/run/current-system/sw/bin/nologin
+nixbld15:x:30015:30000:Nix build user 15:/var/empty:/run/current-system/sw/bin/nologin
+nixbld16:x:30016:30000:Nix build user 16:/var/empty:/run/current-system/sw/bin/nologin
+nixbld17:x:30017:30000:Nix build user 17:/var/empty:/run/current-system/sw/bin/nologin
+nixbld18:x:30018:30000:Nix build user 18:/var/empty:/run/current-system/sw/bin/nologin
+nixbld19:x:30019:30000:Nix build user 19:/var/empty:/run/current-system/sw/bin/nologin
+nixbld20:x:30020:30000:Nix build user 20:/var/empty:/run/current-system/sw/bin/nologin
+nixbld21:x:30021:30000:Nix build user 21:/var/empty:/run/current-system/sw/bin/nologin
+nixbld22:x:30022:30000:Nix build user 22:/var/empty:/run/current-system/sw/bin/nologin
+nixbld23:x:30023:30000:Nix build user 23:/var/empty:/run/current-system/sw/bin/nologin
+nixbld24:x:30024:30000:Nix build user 24:/var/empty:/run/current-system/sw/bin/nologin
+nixbld25:x:30025:30000:Nix build user 25:/var/empty:/run/current-system/sw/bin/nologin
+nixbld26:x:30026:30000:Nix build user 26:/var/empty:/run/current-system/sw/bin/nologin
+nixbld27:x:30027:30000:Nix build user 27:/var/empty:/run/current-system/sw/bin/nologin
+nixbld28:x:30028:30000:Nix build user 28:/var/empty:/run/current-system/sw/bin/nologin
+nixbld29:x:30029:30000:Nix build user 29:/var/empty:/run/current-system/sw/bin/nologin
+nixbld30:x:30030:30000:Nix build user 30:/var/empty:/run/current-system/sw/bin/nologin
+nixbld31:x:30031:30000:Nix build user 31:/var/empty:/run/current-system/sw/bin/nologin
+nixbld32:x:30032:30000:Nix build user 32:/var/empty:/run/current-system/sw/bin/nologin
+nobody:x:65534:65534:Unprivileged account (don't use!):/var/empty:/run/current-system/sw/bin/nologin
+### getent group
+root:x:0:
+wheel:x:1:user
+kmem:x:2:
+tty:x:3:
+messagebus:x:4:
+disk:x:6:
+audio:x:17:
+floppy:x:18:
+uucp:x:19:
+lp:x:20:
+cdrom:x:24:
+tape:x:25:
+video:x:26:
+dialout:x:27:
+utmp:x:29:
+adm:x:55:
+networkmanager:x:57:nm-openvpn
+systemd-journal:x:62:
+keys:x:96:
+users:x:100:
+systemd-network:x:152:
+systemd-resolve:x:153:
+systemd-timesync:x:154:
+input:x:174:
+nm-openvpn:x:217:
+kvm:x:302:
+render:x:303:
+sgx:x:304:
+shadow:x:318:
+clock:x:327:
+wpa_supplicant:x:994:
+systemd-oom:x:995:
+systemd-coredump:x:996:
+resolvconf:x:997:
+polkituser:x:998:
+nscd:x:999:
+nixbld:x:30000:nixbld1,nixbld10,nixbld11,nixbld12,nixbld13,nixbld14,nixbld15,nixbld16,nixbld17,nixbld18,nixbld19,nixbld2,nixbld20,nixbld21,nixbld22,nixbld23,nixbld24,nixbld25,nixbld26,nixbld27,nixbld28,nixbld29,nixbld3,nixbld30,nixbld31,nixbld32,nixbld4,nixbld5,nixbld6,nixbld7,nixbld8,nixbld9
+nogroup:x:65534:
+### id user
+uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+### which
+nix-env /run/current-system/sw/bin/nix-env
+useradd /run/current-system/sw/bin/useradd
+usermod /run/current-system/sw/bin/usermod
+### ls -l of the tools
+lrwxrwxrwx 1 root root 66 Jan  1  1970 /run/current-system/sw/bin/nix-env -> /nix/store/djndhha3kdj7h18n9nm9mdg22xh7zc4b-nix-2.34.9/bin/nix-env
+lrwxrwxrwx 1 root root 69 Jan  1  1970 /run/current-system/sw/bin/useradd -> /nix/store/5v9mnw4iwps50scgnycji3jkf8qgryqd-shadow-4.19.4/bin/useradd
+lrwxrwxrwx 1 root root 69 Jan  1  1970 /run/current-system/sw/bin/usermod -> /nix/store/5v9mnw4iwps50scgnycji3jkf8qgryqd-shadow-4.19.4/bin/usermod
+### user's ~/.nix-profile
+total 12
+drwx------ 2 user users 4096 Dec  1 01:46 .
+drwxr-xr-x 3 root root  4096 Dec  1 01:46 ..
+-rw------- 1 user users 1353 Dec  1 01:46 .bash_history
+ls: cannot access '/home/user/.nix-profile': No such file or directory
+/home/user/.nix-profile
+ls: cannot access '/home/user/.nix-profile': No such file or directory
+ls: cannot access '/home/user/.nix-defexpr': No such file or directory
+### nix-env -q as user
+nix-env -q rc=0
+### per-user profiles
+/nix/var/nix/profiles/per-user/:
+total 12
+drwxr-xr-x 3 root root 4096 Dec  1 01:45 .
+drwxr-xr-x 3 root root 4096 Dec  1 01:46 ..
+drwxr-xr-x 2 root root 4096 Dec  1 01:45 root
+
+/nix/var/nix/profiles/per-user/root:
+total 12
+drwxr-xr-x 2 root root 4096 Dec  1 01:45 .
+drwxr-xr-x 3 root root 4096 Dec  1 01:45 ..
+lrwxrwxrwx 1 root root   15 Dec  1 01:45 channels -> channels-1-link
+lrwxrwxrwx 1 root root   74 Dec  1 01:45 channels-1-link -> /nix/store/w5kvvn6jykxs50fq5hmnmfxjgb5s205w-nixos-26.05.14979.94c3211b0ee8
+### root nix-env -q
+rc=0
+### channels root
+nixos https://channels.nixos.org/nixos-26.05
+### mutableUsers evaluated
+true
+### declared user evaluated
+{ extraGroups = [ "wheel" ]; group = "users"; isNormalUser = true; }
+### /etc/shadow user line (hash redacted to its prefix)
+user:$6$a...(len 98)
+### boots
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+  0 3b105aae1bf44a9aa39836df231fd105 Tue 2026-12-01 01:46:38 UTC Tue 2026-12-01 01:46:53 UTC
+### system generations
+lrwxrwxrwx 1 root root   13 Dec  1 01:46 system -> system-1-link
+lrwxrwxrwx 1 root root   87 Dec  1 01:46 system-1-link -> /nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+### /home/user/.bash_history
+stty -echo; exec sh -c 'printf "\nCAL117c570ec6da4077a662a374ca55df1eREADY\n"; payload=""; while IFS= read -r line; do [ "$line" = "CAL117c570ec6da4077a662a374ca55df1eDATAEND" ] && break; payload="$payload$line"; done; printf "\nCAL117c570ec6da4077a662a374ca55df1eBEGIN\n"; { printf %s "$payload" | base64 -d | sh; cal_rc=$?; printf "\nCAL117c570ec6da4077a662a374ca55df1eRC=%s\n" "$cal_rc"; } 2>&1 | base64 | awk -v t=CAL117c570ec6da4077a662a374ca55df1e '"'"'{n+=length($0); printf "%sDATA%08d:%s:%s\n",t,NR,$0,t} END {printf "%sCOUNT%d:%d\n",t,NR,n}'"'"'; printf "CAL117c570ec6da4077a662a374ca55df1eEND\n"; IFS= read -r ack; stty echo'
+stty -echo; exec sh -c 'printf "\nCAL8564540cd7914f6e806f90af5317f2caREADY\n"; payload=""; while IFS= read -r line; do [ "$line" = "CAL8564540cd7914f6e806f90af5317f2caDATAEND" ] && break; payload="$payload$line"; done; printf "\nCAL8564540cd7914f6e806f90af5317f2caBEGIN\n"; { printf '"'"'%s\n'"'"' cal-test | sudo -S -p '"'"''"'"' sh -c '"'"'printf %s "$1" | base64 -d | sh'"'"' sh "$payload"; cal_rc=$?; printf "\nCAL8564540cd7914f6e806f90af5317f2caRC=%s\n" "$cal_rc"; } 2>&1 | base64 | awk -v t=CAL8564540cd7914f6e806f90af5317f2ca '"'"'{n+=length($0); printf "%sDATA%08d:%s:%s\n",t,NR,$0,t} END {printf "%sCOUNT%d:%d\n",t,NR,n}'"'"'; printf "CAL8564540cd7914f6e806f90af5317f2caEND\n"; IFS= read -r ack; stty echo'
+### /root
+total 16
+drwx------  3 root root 4096 Dec  1 01:46 .
+drwxr-xr-x 18 root root 4096 Dec  1 01:46 ..
+-rw-r--r--  1 root root   45 Dec  1 01:46 .nix-channels
+drwx------  2 root root 4096 Dec  1 01:45 .nix-defexpr
+lrwxrwxrwx  1 root root   43 Dec  1 01:46 .nix-profile -> /nix/var/nix/profiles/per-user/root/profile
+### option defaults (from the option declarations)
+networking.useDHCP default: true
+time.timeZone default: null
+i18n.defaultLocale default: "en_US.UTF-8"
+users.mutableUsers default: true
+nix.settings.allowed-users default: "<no default attr>"
+boot.kernelParams default: [ ]
+### /etc/localtime
+ls: cannot access '/etc/localtime': No such file or directory
+lab rc=2

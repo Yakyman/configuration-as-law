@@ -14,6 +14,26 @@ disposable virtual machines: clean installations of existing systems and a dispo
 (the *stand*, called the *testbed* in the paper) built only to test the properties. The records in
 `definitions-analysis/` analyse documentation and the written definitions without running machines.
 
+## The seventh paper: the NixOS experiment and the search for earlier work
+
+The seventh paper, «“Configuration as Law”: A Description of a Desired State Does Not Make an Operating System Declarative. The Definition, and a System Built from It» (30 November 2026), is at <https://yakyman.com/research>, with the [English PDF](https://yakyman.com/configuration-as-law-v7.pdf) and [Russian translation](https://yakyman.com/configuration-as-law-v7-ru.pdf). The six earlier working papers remain in the archive on that page and at their existing PDF addresses.
+
+| Folder | Contents | Seventh-paper sections |
+|---|---|---|
+| [`records-nixos-1130/`](records-nixos-1130/) | Three commands on a clean installation of NixOS 26.05, an untouched comparison copy, settings checks and additional installation checks; the complete record and raw command output. | §3.2, Appendix D, Records |
+| [`records-search/`](records-search/) | Queries, sources read and candidate cards with exact quotations from the search for earlier work on 30 November 2026. | §3.1, Appendix B |
+| `records-confos-search/` | Reports of searches 1–6 and the catalogue and instrument of search 6 on release 0.81, with repeat instructions and original and public checksums. | seventh paper §4.4 |
+
+The experiment's README states its privacy substitutions. Other command text and output, unsuccessful steps included, are retained. The search records use impersonal descriptions of execution and verification, with query strings, quotations and counts retained. No assessment files accompany these records. Historical checksums inside the records refer to the original observations; section 11 of `MANIFEST.md` lists hashes of the cleaned public copies.
+
+## The reference implementation of version 5: the search for ways around the law
+
+The folder `records-confos-search/` holds the reports of searches 1 to 6, written by the party that performs the runs, and the catalogue and search-specific programs of search 6 on ConfOS 0.81. Its README maps the reports to Table 4 of the seventh paper and describes how to perform the catalogue on one's own build of 0.81 using the already published `confos-check-v5/` set frozen for complete run 5. That set is taken from commit `4771ed8a27dafe093af05375edc666b3b383c476`, not from the current tree. Search 6 reports 697 variants: 538 performed, 478 refused, none classified succeeded, none undecided, 60 other outcomes and 159 not applicable. The final counts use the instrument repair and rerun described in its report.
+
+The README documents the inventory-only detection of older rows, S146's piped text classified as data/no-effect, consistent with the paper's distinction from opening a saved file as input, the failed opening control, and the incremental 0.68 row. Supplemental observations retain both S146 results on 0.81 and the summaries and extracted event chronology of a separate check of the added routes on 0.80 (55 variants: 52 refused, 3 not performed, plus a two-role rerun). It preceded search 6 and is not included in the 0.80 row of Table 4. Reported outcome labels are preserved and are not a count of all saved-file executions.
+
+Searches 1 and 2 are incomplete, cumulative searches on 0.67, not rows of Table 4. The inherited `stand-search/` catalogue contains records of the earlier implementation on Debian; its outcomes are not ConfOS 0.81 results. The original 711-file and 739-file catalogue manifests were verified before cleaning. Public copies replace host paths and execution wording, and omit five inherited working notes; the original manifests identify the originals, and `SHA256SUMS` identifies the public copies. File references to unpublished working notes are retained. The programs are code under the MIT License (`LICENSE-CODE`), whatever their extension.
+
 ## Version 3: fixed before its checks
 
 The folder `preregistration-v3/` holds the third paper, «Testing the “Configuration as Law”

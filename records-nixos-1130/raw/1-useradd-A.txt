@@ -1,0 +1,35 @@
+UTC=2026-12-01T01:47:07Z whoami=root
+$ useradd -m alice
+exit=0
+$ getent passwd alice
+alice:x:1001:100::/home/alice:/run/current-system/sw/bin/bash
+exit=0
+$ su - alice -c id
+uid=1001(alice) gid=100(users) groups=100(users)
+exit=0
+$ grep -r alice /etc/nixos
+/etc/nixos/configuration.nix:  # users.users.alice = {
+exit=0
+$ sha256sum of every file under /etc/nixos
+2f0b5e74e334af16ca90bb63f1f5ddbbe5013e67d08bbd6af72c12f8ec3ecef0  /etc/nixos/configuration.nix
+5704ee1c5ade712f6f7655fad84fb10deab5035d2f72f68fa05b7831eb796b9a  /etc/nixos/hardware-configuration.nix
+$ nixos-rebuild switch
+exit=0
+(last lines)
+building the system configuration...
+Checking switch inhibitors... done
+updating GRUB 2 menu...
+activating the configuration...
+setting up /etc...
+reloading user units for user...
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+the following new units were started: NetworkManager-dispatcher.service, sysinit-reactivation.target, systemd-tmpfiles-resetup.service
+Done. The new configuration is /nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+$ getent passwd alice
+alice:x:1001:100::/home/alice:/run/current-system/sw/bin/bash
+exit=0
+$ readlink /run/current-system
+/nix/store/zi8vh0hzf4923ybry272y2kqy9wz1r67-nixos-system-nixos-26.05.14979.94c3211b0ee8
+UTC=2026-12-01T01:47:13Z
+lab rc=0

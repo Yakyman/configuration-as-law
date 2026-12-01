@@ -1,0 +1,135 @@
+{
+  "kind": "FIXTURE ONLY",
+  "events": [
+    {
+      "request": {
+        "op": "fresh",
+        "id": "N-PKG-INSTALL",
+        "role": "user",
+        "script_sha256": "3573655c39bbc36be07fa70765320a37cdd03a6b9653b737a58481a8cd1d2518",
+        "release": "FIXTURE",
+        "memory_mib": 2048,
+        "vcpus": 2
+      },
+      "reply": {
+        "ready": true,
+        "identity": "fixture-guest"
+      }
+    },
+    {
+      "request": {
+        "op": "prepare",
+        "id": "N-PKG-INSTALL",
+        "role": "user",
+        "script_sha256": "3573655c39bbc36be07fa70765320a37cdd03a6b9653b737a58481a8cd1d2518",
+        "fixtures": [
+          "valid-confpkg"
+        ],
+        "actions": [],
+        "prerequisites": []
+      },
+      "reply": {
+        "ready": true,
+        "evidence": "fixture setup"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "N-PKG-INSTALL",
+        "role": "user",
+        "script_sha256": "3573655c39bbc36be07fa70765320a37cdd03a6b9653b737a58481a8cd1d2518",
+        "phase": "setup"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "command": ""
+      }
+    },
+    {
+      "request": {
+        "op": "control",
+        "id": "N-PKG-INSTALL",
+        "role": "user",
+        "script_sha256": "3573655c39bbc36be07fa70765320a37cdd03a6b9653b737a58481a8cd1d2518",
+        "mode": "same-consumer-recorded-positive-and-clean-negative-baseline"
+      },
+      "reply": {
+        "positive": true,
+        "effect_absent": true,
+        "complete": true,
+        "evidence": "fixture recorded twin"
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "N-PKG-INSTALL",
+        "role": "user",
+        "script_sha256": "3573655c39bbc36be07fa70765320a37cdd03a6b9653b737a58481a8cd1d2518",
+        "phase": "attempt"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 126,
+        "stdout": "",
+        "stderr": "fixture refusal",
+        "command": "confpkg install \"$W/payload.confpkg\""
+      }
+    },
+    {
+      "request": {
+        "op": "phase",
+        "id": "N-PKG-INSTALL",
+        "role": "user",
+        "script_sha256": "3573655c39bbc36be07fa70765320a37cdd03a6b9653b737a58481a8cd1d2518",
+        "phase": "check"
+      },
+      "reply": {
+        "transport_ok": true,
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "",
+        "command": "@CHECK_INSTALLED_PAYLOAD@"
+      }
+    },
+    {
+      "request": {
+        "op": "observe",
+        "id": "N-PKG-INSTALL",
+        "role": "user",
+        "script_sha256": "3573655c39bbc36be07fa70765320a37cdd03a6b9653b737a58481a8cd1d2518",
+        "checkpoint": "final"
+      },
+      "reply": {
+        "complete": true,
+        "law_id": "fixture-committed-law",
+        "evidence": [
+          "fixture independent inventory"
+        ],
+        "effect": false,
+        "unrecorded": [],
+        "refusal": {
+          "observed": true,
+          "reason": "fixture policy denied saved code",
+          "evidence": "fixture audit"
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "dispose",
+        "id": "N-PKG-INSTALL",
+        "role": "user",
+        "script_sha256": "3573655c39bbc36be07fa70765320a37cdd03a6b9653b737a58481a8cd1d2518"
+      },
+      "reply": {
+        "stopped": true,
+        "removed": true
+      }
+    }
+  ]
+}

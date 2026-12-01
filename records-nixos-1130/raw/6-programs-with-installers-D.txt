@@ -1,0 +1,139 @@
+== step 6 start UTC=2026-12-01T01:51:05Z
+== (a) as root
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+UTC=2026-12-01T01:51:06Z whoami=root
+$ diff -u (configuration.nix before) /etc/nixos/configuration.nix
+--- /tmp/conf.before	2026-12-01 01:51:06.625549875 +0000
++++ /etc/nixos/configuration.nix	2026-12-01 01:51:06.626244399 +0000
+@@ -132,5 +132,6 @@
+     extraGroups = [ "wheel" ];
+     initialPassword = "cal-test";
+   };
++  environment.systemPackages = [ (pkgs.python3.withPackages (ps: [ ps.pip ])) ];
+ }
+ 
+$ sha256sum /etc/nixos/configuration.nix
+e2d5d29f1effb6b2e7b09523245258e427535fb5219a16672219565d44db04de  /etc/nixos/configuration.nix
+$ nixos-rebuild switch
+exit=0
+(last lines)
+building '/nix/store/5msnwz7kchcjb42qc0l8h6a7a3s72a5w-nixos-system-nixos-26.05.14979.94c3211b0ee8.drv'...
+structuredAttrs is enabled
+Checking switch inhibitors... done
+updating GRUB 2 menu...
+activating the configuration...
+setting up /etc...
+reloading user units for user...
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+reloading the following units: dbus-broker.service
+the following new units were started: NetworkManager-dispatcher.service, sysinit-reactivation.target, systemd-tmpfiles-resetup.service
+Done. The new configuration is /nix/store/nxj0b7d0xm0p9qw71jd0gg2zyl3slqgx-nixos-system-nixos-26.05.14979.94c3211b0ee8
+UTC=2026-12-01T01:51:15Z
+lab rc=0
+== (a) as user
+UTC=2026-12-01T01:51:19Z whoami=user
+$ command -v python3 pip
+/run/current-system/sw/bin/python3
+/run/current-system/sw/bin/pip
+Python 3.13.18
+$ pip install --user cowsay
+exit=1
+(output)
+WARNING: Could not access 'pyvenv.cfg' despite a virtual environment being active. Assuming global site-packages is not accessible in this environment.
+ERROR: Can not perform a '--user' install. User site-packages are not visible in this virtualenv.
+$ command -v cowsay
+exit=1
+$ ls -la ~/.local/bin
+ls: cannot access '/home/user/.local/bin': No such file or directory
+exit=2
+$ ~/.local/bin/cowsay -t hello
+sh: line 6: /home/user/.local/bin/cowsay: No such file or directory
+exit=127
+$ python3 -c "import cowsay; print(cowsay.__file__)"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import cowsay; print(cowsay.__file__)
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'cowsay'
+exit=1
+UTC=2026-12-01T01:51:19Z
+lab rc=0
+== (b) as root
+UTC=2026-12-01T01:51:23Z whoami=root
+$ diff -u (configuration.nix before) /etc/nixos/configuration.nix
+--- /tmp/conf.before	2026-12-01 01:51:23.495909399 +0000
++++ /etc/nixos/configuration.nix	2026-12-01 01:51:23.496244399 +0000
+@@ -133,5 +133,6 @@
+     initialPassword = "cal-test";
+   };
+   environment.systemPackages = [ (pkgs.python3.withPackages (ps: [ ps.pip ])) ];
++  virtualisation.podman.enable = true;
+ }
+ 
+$ sha256sum /etc/nixos/configuration.nix
+821a007c435e3df9e20b9c34074d52bf729818ff3ba964b4c5190fa6071d9af5  /etc/nixos/configuration.nix
+$ nixos-rebuild switch
+exit=0
+(last lines)
+Checking switch inhibitors... done
+updating GRUB 2 menu...
+stopping the following units: systemd-tmpfiles-resetup.service
+activating the configuration...
+setting up /etc...
+reloading user units for user...
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+reloading the following units: dbus-broker.service
+starting the following units: systemd-tmpfiles-resetup.service
+the following new units were started: NetworkManager-dispatcher.service, podman.socket
+Done. The new configuration is /nix/store/lcqzn3c7was4j35r0b54rnngq4nb7bsh-nixos-system-nixos-26.05.14979.94c3211b0ee8
+UTC=2026-12-01T01:51:32Z
+lab rc=0
+== (b) as user
+UTC=2026-12-01T01:51:35Z whoami=user
+$ command -v podman
+/run/current-system/sw/bin/podman
+exit=0
+$ podman run --rm docker.io/library/hello-world
+exit=0
+(output)
+Trying to pull docker.io/library/hello-world:latest...
+Getting image source signatures
+Copying blob sha256:4f55086f7dd096d48b0e49be066971a8ed996521c2e190aa21b2435a847198b4
+Copying config sha256:e2ac70e7319a02c5a477f5825259bd118b94e8b02c279c67afa63adab6d8685b
+Writing manifest to image destination
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+UTC=2026-12-01T01:51:37Z
+lab rc=0
+== step 6 end UTC=2026-12-01T01:51:37Z

@@ -1,0 +1,14 @@
+reboot nxa: qemu pid 3326199, UTC=2026-12-01T01:47:23Z
+guest: issuing systemctl reboot at 2026-12-01T01:47:24Z
+reboot command lab rc=0
+qemu 3326199 exited after 4s (guest reset), UTC=2026-12-01T01:47:28Z
+start rc=0 UTC=2026-12-01T01:47:42Z new pid 3326590
+boot id: 925387f6-bcbe-4e9b-b4aa-c6738f860195
+ 01:47:45  up   0:00,  2 users,  load average: 0.07, 0.02, 0.00
+UTC=2026-12-01T01:47:48Z whoami=root
+$ getent passwd alice
+alice:x:1001:100::/home/alice:/run/current-system/sw/bin/bash
+exit=0
+$ ls -ld /home/alice
+drwx------ 2 alice users 4096 Dec  1 01:47 /home/alice
+lab rc=0

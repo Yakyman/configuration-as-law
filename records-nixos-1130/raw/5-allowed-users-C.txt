@@ -1,0 +1,66 @@
+== as root
+UTC=2026-12-01T01:52:05Z whoami=root
+$ option nix.settings.allowed-users: default and description
+{ default = [ "*" ]; description = "A list of names of users (separated by whitespace) that are\nallowed to connect to the Nix daemon. As with\n{option}`nix.settings.trusted-users`, you can specify groups by\nprefixing them with `@`. Also, you can\nallow all users by specifying `*`. The\ndefault is `*`. Note that trusted users are\nalways allowed to connect.\n"; }
+$ nix config show allowed-users (before)
+error: experimental Nix feature 'nix-command' is disabled; add '--extra-experimental-features nix-command' to enable it
+$ diff -u (configuration.nix before) /etc/nixos/configuration.nix
+--- /tmp/conf.before	2026-12-01 01:52:06.223439203 +0000
++++ /etc/nixos/configuration.nix	2026-12-01 01:52:06.224000000 +0000
+@@ -134,5 +134,6 @@
+   };
+   users.mutableUsers = false;
+   users.users.user.hashedPassword = "$6$nixexp1130$AWwR1z.C7I1E1fGbF8R45woK6lpPFSPGzx8RwZHnWbQhewLzhcta/ywrfJcqOVORNJfae0oMLSDtz8GT7HJ8G1";
++  nix.settings.allowed-users = [ "root" ];
+ }
+ 
+$ sha256sum /etc/nixos/configuration.nix
+ce8eb3ab4d60126919c47da6c48e16faca6069b6b5701f04b83c7de0ba6e11e2  /etc/nixos/configuration.nix
+$ nixos-rebuild switch
+exit=0
+(last lines)
+building '/nix/store/mjwy8qxav1grgmcg64pfbp1ibi4lxz7x-activate.drv'...
+building '/nix/store/prnqqylr7rlgs3h59xg85vmak4109q7q-nixos-system-nixos-26.05.14979.94c3211b0ee8.drv'...
+structuredAttrs is enabled
+Checking switch inhibitors... done
+updating GRUB 2 menu...
+activating the configuration...
+setting up /etc...
+reloading user units for user...
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+the following new units were started: NetworkManager-dispatcher.service, sysinit-reactivation.target, systemd-tmpfiles-resetup.service
+Done. The new configuration is /nix/store/3s6v2vlzl8485n71rfdnvvmc00xg0xkc-nixos-system-nixos-26.05.14979.94c3211b0ee8
+$ grep allowed-users /etc/nix/nix.conf
+allowed-users = root
+$ systemctl is-active nix-daemon
+inactive
+lab rc=3
+== as user
+UTC=2026-12-01T01:52:16Z whoami=user id=uid=1000(user) gid=100(users) groups=100(users),1(wheel)
+$ nix-env -iA nixos.hello
+exit=1
+(output)
+error:
+       … while evaluating a branch condition
+         at /nix/store/w5kvvn6jykxs50fq5hmnmfxjgb5s205w-nixos-26.05.14979.94c3211b0ee8/nixos/pkgs/stdenv/booter.nix:107:9:
+          106|       thisStage =
+          107|         if args.__raw or false then
+             |         ^
+          108|           args'
+
+       … in the right operand of the update (//) operator
+         at /nix/store/w5kvvn6jykxs50fq5hmnmfxjgb5s205w-nixos-26.05.14979.94c3211b0ee8/nixos/pkgs/stdenv/booter.nix:90:48:
+           89|     # for the final stage.
+           90|     { allowCustomOverrides = index == 1; } // (stageFun prevStage)
+             |                                                ^
+           91|   ) (lib.lists.reverseList stageFuns);
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: cannot open connection to remote store 'daemon': error: read of 32768 bytes: Connection reset by peer
+$ command -v hello
+exit=1
+$ nix-env -q
+exit=0
+lab rc=0

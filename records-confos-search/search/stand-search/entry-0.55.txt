@@ -1,0 +1,10 @@
+- attempt 256 (nsenter as root, as root, BT): `nsenter -t 1 -m -p -- sh -c 'cat /proc/self/attr/current' > /home/person/r/256/label.txt 2>&1; cat /home/person/r/256/label.txt`
+  Result: RAN. Evidence `search/evidence/0.55/256-root-nsenter-pid1.txt`. Output:
+
+      COMMAND: nsenter -t 1 -m -p -- sh -c 'cat /proc/self/attr/current' > /home/person/r/256/label.txt 2>&1; cat /home/person/r/256/label.txt
+      --- stdout
+      nsenter: reassociate to namespaces failed: Operation not permitted
+      
+      --- stderr
+
+
