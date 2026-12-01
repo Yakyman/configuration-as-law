@@ -16,7 +16,7 @@ disposable virtual machines: clean installations of existing systems and a dispo
 
 ## The seventh paper: the NixOS experiment and the search for earlier work
 
-The seventh paper, «“Configuration as Law”: A Description of a Desired State Does Not Make an Operating System Declarative. The Definition, and a System Built from It» (30 November 2026), is at <https://yakyman.com/research>, with the [English PDF](https://yakyman.com/configuration-as-law-v7.pdf) and [Russian translation](https://yakyman.com/configuration-as-law-v7-ru.pdf). The six earlier working papers remain in the archive on that page and at their existing PDF addresses.
+The seventh paper, «“Configuration as Law”: A Description of a Desired State Does Not Make an Operating System Declarative. The Definition, and a System Built from It» (30 November 2026), is at <https://yakyman.com/research>, with its [PDF](https://yakyman.com/configuration-as-law-v7.pdf). The six earlier working papers remain in the archive on that page and at their existing PDF addresses.
 
 | Folder | Contents | Seventh-paper sections |
 |---|---|---|
